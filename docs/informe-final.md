@@ -1,8 +1,8 @@
 ---
 title: "Sistema de Gestión y Optimización de Procesos de Mantenimiento para WEC WCF"
 subtitle: "Informe final del proyecto — Área de Mantenimiento (TLM), WEC WCF"
-author: "[Tu Nombre Completo]"
-date: "Matrícula: [Tu matrícula] · [Materia] · Docente: [Nombre del docente] · Diciembre de 2026"
+author: "CALEB LOPEZ CASTRO — Matrícula: 2303010581"
+date: "Instituto Universitario de Yucatán · Ingeniería en Sistemas Computacionales y Diseño de Software · Materia: INTELIGENCIA ARTIFICIAL I · Docente: ALFREDO DE JESUS GUTIERREZ GOMEZ · 07/12/2026"
 lang: es
 ---
 

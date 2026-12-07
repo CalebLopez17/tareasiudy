@@ -1,7 +1,10 @@
 {
-  "nombre": "[Tu Nombre Completo]",
-  "matricula": "[Tu matrícula]",
-  "materia": "[Materia]",
-  "docente": "[Nombre del docente]",
-  "fecha": "Diciembre de 2026"
+  "nombre": "CALEB LOPEZ CASTRO",
+  "matricula": "2303010581",
+  "materia": "INTELIGENCIA ARTIFICIAL I",
+  "docente": "ALFREDO DE JESUS GUTIERREZ GOMEZ",
+  "fecha": "07/12/2026",
+  "universidad": "Instituto Universitario de Yucatán",
+  "carrera": "Ingeniería en Sistemas Computacionales y Diseño de Software",
+  "grupo": "No aplica"
 }

@@ -15,17 +15,28 @@ let datos = {
   materia: '[Materia]',
   docente: '[Nombre del docente]',
   fecha: 'Diciembre de 2026',
+  universidad: '',
+  carrera: '',
+  grupo: '',
 };
 const archivoDatos = path.join(docs, 'datos-personales.json');
 if (fs.existsSync(archivoDatos)) {
   datos = { ...datos, ...JSON.parse(fs.readFileSync(archivoDatos, 'utf8')) };
 }
 
+const esGrupoValido = datos.grupo && !/no aplica/i.test(datos.grupo);
+const institucion = [datos.universidad, datos.carrera, esGrupoValido ? `Grupo: ${datos.grupo}` : null]
+  .filter(Boolean)
+  .join(' · ');
+const lineaFecha = [institucion, `Materia: ${datos.materia}`, `Docente: ${datos.docente}`, datos.fecha]
+  .filter(Boolean)
+  .join(' · ');
+
 const yaml = `---
 title: "Sistema de Gestión y Optimización de Procesos de Mantenimiento para WEC WCF"
 subtitle: "Informe final del proyecto — Área de Mantenimiento (TLM), WEC WCF"
-author: "${datos.nombre}"
-date: "Matrícula: ${datos.matricula} · ${datos.materia} · Docente: ${datos.docente} · ${datos.fecha}"
+author: "${datos.nombre} — Matrícula: ${datos.matricula}"
+date: "${lineaFecha}"
 lang: es
 ---
 `;
