@@ -1,48 +1,42 @@
-# Sistema de Gestión y Optimización de Procesos de Mantenimiento — WEC WCF
+# Sistema de Gestión y Optimización de Procesos de Mantenimiento - WEC WCF
 
-Aplicación web full-stack para la gestión de órdenes de mantenimiento del área **TLM de WEC WCF**. Permite registrar órdenes de trabajo, asignar técnicos, dar seguimiento al estado, administrar equipos y visualizar indicadores clave (MTTR, MTBF, porcentaje de mantenimiento preventivo, costos).
+Aplicación web para la gestión de órdenes de mantenimiento del área TLM de WEC WCF. Permite registrar órdenes de trabajo, asignar técnicos, dar seguimiento al estado, administrar equipos y consultar indicadores como MTTR, MTBF, porcentaje de mantenimiento preventivo y costo acumulado.
 
-> Proyecto académico de Ingeniería en Sistemas y Diseño de Software. La documentación académica completa (capítulos 1 a 4) está en `PROYECTO_COMPLETO_ESTRUCTURADO.md`.
+El proyecto forma parte del trabajo académico de Ingeniería en Sistemas Computacionales y Diseño de Software. El documento con los capítulos 1 a 4 está en `PROYECTO_COMPLETO_ESTRUCTURADO.md`, y la versión para entregar se encuentra en `docs/informe-final.pdf`.
 
----
-
-## Stack tecnológico
+## Tecnologías
 
 | Capa | Tecnología |
-|------|------------|
-| Frontend | React 18 + Vite + Tailwind CSS + React Query + Recharts |
-| Backend | Node.js + Express + Prisma ORM + Zod |
-| Base de datos | SQLite (desarrollo) / PostgreSQL (producción) |
+|---|---|
+| Interfaz | React 18, Vite, Tailwind CSS, React Query y Recharts |
+| Servidor | Node.js, Express, Prisma y Zod |
+| Base de datos | SQLite en desarrollo, PostgreSQL en producción |
 | Control de versiones | Git |
-
----
 
 ## Requisitos
 
-- Node.js 18 o superior (probado con Node 26)
+- Node.js 18 o superior (el proyecto se probó con Node 26)
 - npm 9 o superior
-
----
 
 ## Instalación y ejecución
 
-Desde la raíz del proyecto:
+Desde la carpeta raíz:
 
 ```bash
-# 1. Instalar dependencias, crear la base de datos y cargar datos de ejemplo
+# Instala dependencias, crea la base de datos y carga los datos de ejemplo
 npm run setup
 
-# 2. Levantar backend y frontend a la vez
+# Levanta el servidor y la interfaz al mismo tiempo
 npm run dev
 ```
 
-Luego abre **http://localhost:5173** en el navegador.
+Después abre http://localhost:5173 en el navegador.
 
-- Frontend: http://localhost:5173
+- Interfaz: http://localhost:5173
 - API: http://localhost:4000/api
-- Salud de la API: http://localhost:4000/api/health
+- Estado del servicio: http://localhost:4000/api/health
 
-Si prefieres ejecutarlos por separado:
+Si se prefiere ejecutar cada parte por separado:
 
 ```bash
 # Terminal 1
@@ -51,37 +45,35 @@ npm install
 npx prisma generate
 npx prisma db push
 node prisma/seed.js
-npm run dev      # API en :4000
+npm run dev
 
 # Terminal 2
 cd client
 npm install
-npm run dev      # UI en :5173
+npm run dev
 ```
 
-Para compilar el frontend de producción: `npm run build` (genera `client/dist`).
+Para compilar la versión de producción de la interfaz: `npm run build` (genera `client/dist`).
 
-### Regenerar el informe (PDF / Word / HTML)
+### Regenerar el informe
 
-1. Edita tus datos en `docs/datos-personales.json`.
-2. Ejecuta `npm run informe` (regenera `docs/informe-final.docx`, `.html`, `.pdf` y los PDF de los diagramas).
-
----
+1. Los datos de la portada se editan en `docs/datos-personales.json`.
+2. Se ejecuta `npm run informe`, que genera `docs/informe-final.docx`, `.html` y `.pdf`, además de los PDF de los diagramas.
 
 ## Estructura del proyecto
 
 ```
 .
-├── PROYECTO_COMPLETO_ESTRUCTURADO.md   # Documento académico (capítulos 1-4)
+├── PROYECTO_COMPLETO_ESTRUCTURADO.md   # Documento académico
 ├── README.md
-├── package.json                        # Scripts raíz (setup, dev, seed, build)
+├── package.json                        # Scripts generales
 ├── server/
 │   ├── prisma/
 │   │   ├── schema.prisma               # Modelo de datos
-│   │   └── seed.js                     # Datos de ejemplo deterministas
+│   │   └── seed.js                     # Datos de ejemplo
 │   ├── src/
 │   │   ├── index.js                    # Arranque de Express
-│   │   ├── db.js                       # Cliente Prisma
+│   │   ├── db.js                       # Cliente de Prisma
 │   │   └── routes/                     # equipos, tecnicos, piezas, ordenes, kpis
 │   └── .env                            # DATABASE_URL y PORT
 ├── client/
@@ -91,27 +83,23 @@ Para compilar el frontend de producción: `npm run build` (genera `client/dist`)
 │   │   ├── lib/format.js
 │   │   ├── api.js
 │   │   └── App.jsx / main.jsx
-│   └── vite.config.js                  # Proxy /api -> :4000
-└── docs/                               # Entregables documentales del proyecto
+│   └── vite.config.js                  # Proxy /api hacia el puerto 4000
+└── docs/                               # Documentación y entregables
 ```
-
----
 
 ## Modelo de datos
 
-- **Tecnico**: nombre, especialidad (Electricidad / Mecánica / Instrumentación), activo.
-- **Equipo**: código, nombre, línea, ubicación, estado, fecha de instalación.
-- **OrdenMantenimiento**: folio, equipo, técnico, tipo (PREVENTIVO / CORRECTIVO / PREDICTIVO), prioridad, estado, fechas, costo, horas de trabajo.
-- **Pieza** y **OrdenPieza**: repuestos y su consumo por orden.
+- **Tecnico**: nombre, especialidad (Electricidad, Mecánica o Instrumentación) y estado.
+- **Equipo**: código, nombre, línea, ubicación, estado y fecha de instalación.
+- **OrdenMantenimiento**: folio, equipo, técnico, tipo (preventivo, correctivo o predictivo), prioridad, estado, fechas, costo y horas de trabajo.
+- **Pieza** y **OrdenPieza**: repuestos y consumo por orden.
 
----
-
-## API REST
+## API
 
 | Método | Ruta | Descripción |
-|--------|------|-------------|
+|---|---|---|
 | GET | `/api/health` | Estado del servicio |
-| GET | `/api/kpis` | Indicadores: MTTR, MTBF, % preventivo, costos, series |
+| GET | `/api/kpis` | Indicadores y series para el tablero |
 | GET | `/api/equipos` | Lista de equipos |
 | POST | `/api/equipos` | Crea un equipo |
 | PUT | `/api/equipos/:id` | Actualiza un equipo |
@@ -119,48 +107,31 @@ Para compilar el frontend de producción: `npm run build` (genera `client/dist`)
 | GET | `/api/tecnicos` | Lista de técnicos |
 | GET | `/api/piezas` | Lista de repuestos |
 | GET | `/api/ordenes?estado=&tipo=` | Órdenes con filtros |
-| POST | `/api/ordenes` | Crea una orden (folio automático) |
+| POST | `/api/ordenes` | Crea una orden y genera el folio |
 | PUT | `/api/ordenes/:id` | Actualiza una orden |
-| PATCH | `/api/ordenes/:id/estado` | Cambia el estado (ABIERTA, EN_PROGRESO, EN_ESPERA, CERRADA) |
+| PATCH | `/api/ordenes/:id/estado` | Cambia el estado de una orden |
 | DELETE | `/api/ordenes/:id` | Elimina una orden |
 
----
+## Indicadores calculados
 
-## KPIs calculados
-
-- **MTTR**: tiempo medio de reparación de las órdenes correctivas cerradas (horas).
-- **MTBF**: tiempo medio entre fallos por equipo (días).
-- **% Preventivo**: proporción de órdenes preventivas sobre el total.
-- **Costo acumulado**: suma de costos de las órdenes.
-- Series: órdenes por mes (últimos 6 meses), por estado y por tipo.
-
----
+- **MTTR**: promedio de horas de trabajo de las órdenes correctivas cerradas.
+- **MTBF**: tiempo promedio entre fallas por equipo, expresado en días.
+- **Porcentaje preventivo**: proporción de órdenes preventivas sobre el total.
+- **Costo acumulado**: suma de los costos de las órdenes.
+- **Series**: órdenes por mes, por estado y por tipo.
 
 ## Base de datos
 
-Por defecto se usa **SQLite** (archivo `server/prisma/dev.db`), sin necesidad de instalar un servidor.
+Por defecto se utiliza SQLite, con el archivo `server/prisma/dev.db`. No requiere instalar un servidor adicional.
 
-Para migrar a **PostgreSQL**:
+Para usar PostgreSQL:
 
-1. En `server/prisma/schema.prisma` cambia `provider = "sqlite"` por `provider = "postgresql"`.
-2. En `server/.env` ajusta `DATABASE_URL="postgresql://usuario:clave@host:5432/wecwcf"`.
-3. Ejecuta `npx prisma db push` y `node prisma/seed.js`.
-
----
-
-## Qué hizo el agente (y qué queda para ti)
-
-**Hecho:** instalación de Node.js y Git, estructura del proyecto, backend con API y KPIs, base de datos con 84 órdenes de ejemplo, frontend con 4 pantallas, build de producción verificado y pruebas E2E (crear orden y cambiar estado) en el navegador.
-
-**Pendiente para ti (requiere tu cuenta/decisiones):**
-1. Crear el repositorio en GitHub y hacer `git push` (el repo local ya está inicializado con un commit).
-2. Personalizar datos reales de WEC WCF (equipos, técnicos, tiempos) si lo deseas.
-3. Revisar y firmar la documentación académica (`PROYECTO_COMPLETO_ESTRUCTURADO.md`).
-4. Entregar en la plataforma de tu universidad.
-
----
+1. En `server/prisma/schema.prisma` cambiar `provider = "sqlite"` por `provider = "postgresql"`.
+2. En `server/.env` ajustar `DATABASE_URL="postgresql://usuario:clave@host:5432/wecwcf"`.
+3. Ejecutar `npx prisma db push` y después `node prisma/seed.js`.
 
 ## Notas
 
-- La autenticación es básica/ausente en esta versión; para producción se recomienda OAuth2/JWT.
-- Los datos del seed son ficticios y deterministas, pensados para demostración y evaluación académica.
+- La versión actual no incluye autenticación. Para un entorno real se recomienda agregar usuarios, roles y tokens JWT.
+- Los datos del archivo semilla son ficticios y se generan de forma determinista para que las pruebas sean reproducibles.
+- El repositorio no contiene contraseñas ni datos reales de la empresa.

@@ -34,8 +34,8 @@ const lineaFecha = [institucion, `Materia: ${datos.materia}`, `Docente: ${datos.
 
 const yaml = `---
 title: "Sistema de Gestión y Optimización de Procesos de Mantenimiento para WEC WCF"
-subtitle: "Informe final del proyecto — Área de Mantenimiento (TLM), WEC WCF"
-author: "${datos.nombre} — Matrícula: ${datos.matricula}"
+subtitle: "Informe final del proyecto. Área de Mantenimiento (TLM), WEC WCF"
+author: "${datos.nombre}, matrícula ${datos.matricula}"
 date: "${lineaFecha}"
 lang: es
 ---

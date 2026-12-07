@@ -1,16 +1,16 @@
-# Alineación con Problemas de Atención Nacional (APN)
+﻿# Alineación con Problemas de Atención Nacional (APN)
 
 **Proyecto:** Sistema de Gestión y Optimización de Procesos de Mantenimiento para WEC WCF
 **Área:** Mantenimiento (TLM)
-**Documento:** Justificación de pertinencia pública — versión 1.0
+**Documento:** Justificación de pertinencia pública, versión 1.0
 
 ---
 
 ## 1. Resumen ejecutivo
 
 El proyecto consiste en un sistema web para planificar, registrar y analizar el mantenimiento de equipos
-industriales. Aunque su implementación inicial se circunscribe a WEC WCF, el problema que aborda —la gestión
-deficiente del mantenimiento de activos productivos— trasciende el ámbito de una sola organización y se
+industriales. Aunque su implementación inicial se circunscribe a WEC WCF, el problema que aborda (la gestión
+deficiente del mantenimiento de activos productivos) trasciende el ámbito de una sola organización y se
 relaciona con prioridades de interés nacional: el uso eficiente de la energía, la continuidad de la
 operación de infraestructura y la modernización tecnológica de la industria.
 
@@ -152,7 +152,7 @@ de tomar decisiones basadas en datos.
 | Base de datos relacional normalizada | Información consistente y auditable. |
 | Tablero de KPIs | Decisiones basadas en evidencia y no en percepciones. |
 | Historial trazable | Facilita auditorías internas y externas. |
-| Interfaz responsive | Acceso desde taller o campo, no solo desde oficina. |
+| Interfaz responsive | Acceso desde taller o campo, además de la oficina. |
 
 **Indicadores de contribución**
 
@@ -202,10 +202,10 @@ de consumo.
 
 | ODS | Relación con el proyecto |
 |---|---|
-| **ODS 7 — Energía asequible y no contaminante** | Mejor mantenimiento contribuye a reducir el consumo innecesario de energía. |
-| **ODS 9 — Industria, innovación e infraestructura** | Digitalización del mantenimiento y gestión del ciclo de vida de los activos. |
-| **ODS 12 — Producción y consumo responsables** | Menos desperdicio por fallas, reprocesos y reemplazos prematuros. |
-| **ODS 8 — Trabajo decente y crecimiento económico** | Mejores condiciones de trabajo y decisiones de inversión basadas en datos. |
+| **ODS 7: Energía asequible y no contaminante** | Mejor mantenimiento contribuye a reducir el consumo innecesario de energía. |
+| **ODS 9: Industria, innovación e infraestructura** | Digitalización del mantenimiento y gestión del ciclo de vida de los activos. |
+| **ODS 12: Producción y consumo responsables** | Menos desperdicio por fallas, reprocesos y reemplazos prematuros. |
+| **ODS 8: Trabajo decente y crecimiento económico** | Mejores condiciones de trabajo y decisiones de inversión basadas en datos. |
 
 ---
 
@@ -240,4 +240,4 @@ organizacional hacia una contribución verificable al interés nacional.
 
 ---
 
-*Documento de alineación con APN — Sistema de Gestión y Optimización de Procesos de Mantenimiento, WEC WCF (TLM).*
+*Documento de alineación con APN del Sistema de Gestión y Optimización de Procesos de Mantenimiento, WEC WCF (TLM).*

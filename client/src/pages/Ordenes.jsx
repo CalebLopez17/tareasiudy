@@ -150,7 +150,7 @@ export default function Ordenes() {
                       <td><Badge type="tipo" value={o.tipo} /></td>
                       <td><Badge type="prioridad" value={o.prioridad} /></td>
                       <td><Badge type="estado" value={o.estado} /></td>
-                      <td className="text-slate-600">{o.tecnico?.nombre ?? '—'}</td>
+                      <td className="text-slate-600">{o.tecnico?.nombre ?? '-'}</td>
                       <td className="text-slate-600">{fmtDate(o.fechaSolicitud)}</td>
                       <td className="text-slate-600">{fmtMoney(o.costo)}</td>
                       <td>
@@ -164,7 +164,7 @@ export default function Ordenes() {
                             {pendiente ? '…' : accion.label}
                           </button>
                         ) : (
-                          <span className="text-xs text-slate-400">—</span>
+                          <span className="text-xs text-slate-400">-</span>
                         )}
                       </td>
                     </tr>
@@ -186,7 +186,7 @@ export default function Ordenes() {
                 className="text-slate-400 hover:text-slate-600"
                 onClick={() => setOpen(false)}
               >
-                ✕
+                ×
               </button>
             </div>
             <form onSubmit={submit} className="space-y-3">

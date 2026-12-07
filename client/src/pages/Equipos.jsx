@@ -96,7 +96,7 @@ export default function Equipos() {
             <div className="mb-4 flex items-center justify-between">
               <h3 className="text-lg font-semibold text-slate-900">Nuevo equipo</h3>
               <button type="button" className="text-slate-400 hover:text-slate-600" onClick={() => setOpen(false)}>
-                ✕
+                ×
               </button>
             </div>
             <form onSubmit={submit} className="space-y-3">

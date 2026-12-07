@@ -35,23 +35,22 @@ export default function Dashboard() {
       </div>
 
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        <StatCard label="MTTR" value={fmtNum(data.mttrHoras)} suffix="h" hint="Tiempo medio de reparación" icon="⏱" />
-        <StatCard label="MTBF" value={fmtNum(data.mtbfDias)} suffix="días" hint="Tiempo medio entre fallos" icon="📈" />
+        <StatCard label="MTTR" value={fmtNum(data.mttrHoras)} suffix="h" hint="Tiempo medio de reparación" />
+        <StatCard label="MTBF" value={fmtNum(data.mtbfDias)} suffix="días" hint="Tiempo medio entre fallos" />
         <StatCard
           label="Mantenimiento preventivo"
           value={fmtNum(data.porcentajePreventivo)}
           suffix="%"
           hint={`${data.preventivos} de ${data.totalOrdenes} órdenes`}
-          icon="🛡"
         />
-        <StatCard label="Costo acumulado" value={fmtMoney(data.costoTotal)} hint="Costo total registrado" icon="💰" />
+        <StatCard label="Costo acumulado" value={fmtMoney(data.costoTotal)} hint="Costo total registrado" />
       </div>
 
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        <StatCard label="Órdenes totales" value={data.totalOrdenes} icon="🗂" />
-        <StatCard label="Abiertas" value={data.abiertas} icon="📥" />
-        <StatCard label="En progreso" value={data.enProgreso} icon="🔧" />
-        <StatCard label="Críticas sin cerrar" value={data.criticasAbiertas} icon="🚨" />
+        <StatCard label="Órdenes totales" value={data.totalOrdenes} />
+        <StatCard label="Abiertas" value={data.abiertas} />
+        <StatCard label="En progreso" value={data.enProgreso} />
+        <StatCard label="Críticas sin cerrar" value={data.criticasAbiertas} />
       </div>
 
       <div className="grid gap-4 lg:grid-cols-3">

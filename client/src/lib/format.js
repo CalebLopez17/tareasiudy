@@ -5,7 +5,7 @@ export const fmtDate = (d) =>
         month: 'short',
         year: 'numeric',
       })
-    : '—';
+    : '-';
 
 export const fmtDateTime = (d) =>
   d
@@ -16,7 +16,7 @@ export const fmtDateTime = (d) =>
         hour: '2-digit',
         minute: '2-digit',
       })
-    : '—';
+    : '-';
 
 export const fmtMoney = (n) =>
   `$ ${Number(n || 0).toLocaleString('es-MX', { maximumFractionDigits: 0 })}`;

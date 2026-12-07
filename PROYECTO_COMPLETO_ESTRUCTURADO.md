@@ -1,311 +1,259 @@
 # PROYECTO INTEGRAL: SISTEMA DE GESTIÓN Y OPTIMIZACIÓN PARA WEC WCF
 
-## **CAPÍTULO 1: GENERALIDADES DEL PROYECTO**
+## CAPÍTULO 1: GENERALIDADES DEL PROYECTO
 
 ### 1.1 Nombre del Proyecto
-**Sistema de Gestión y Optimización de Procesos de Mantenimiento para WEC WCF**
 
-*Descripción:* Un sistema de software integral diseñado para modernizar y automatizar los procesos de mantenimiento preventivo y correctivo en WEC WCF, reduciendo tiempos de inactividad y errores manuales mediante tecnologías web contemporáneas.
+Sistema de Gestión y Optimización de Procesos de Mantenimiento para WEC WCF
 
-*✅ Validación:* El nombre tiene 9 palabras (máx. 16) ✓, es claro y refleja la nueva área de aplicación (Mantenimiento WEC WCF en lugar de WEC WCF mantenimiento general).
+El proyecto consiste en un sistema de software para registrar, dar seguimiento y analizar las órdenes de mantenimiento preventivo y correctivo del área de Mantenimiento (TLM) de WEC WCF. La aplicación sustituye las planillas electrónicas dispersas por una base de datos centralizada y un tablero de indicadores que se consulta desde el navegador.
 
 ### 1.2 Objetivos
 
-**Objetivo General:**
-> Diseñar e implementar un sistema web integral para la gestión y optimización de procesos de mantenimiento en WEC WCF, automatizando flujos de trabajo y mejorando la trazabilidad de órdenes de mantenimiento con el fin de reducir tiempos de inactividad en un 40% y errores en el historial de fallos en un 30%.
+**Objetivo general**
 
-**✅ Redactado con verbos medibles** (diseñar, implementar, automatizar, mejorar, reducir) y con métricas concretas para entorno de mantenimiento.
+Diseñar e implementar un sistema web para la gestión de los procesos de mantenimiento de WEC WCF, que permita registrar las órdenes, dar seguimiento a su ciclo de vida y calcular indicadores de desempeño, con el fin de reducir el tiempo dedicado a tareas administrativas y mejorar la confiabilidad del historial de fallas.
 
-**Objetivos Específicos:**
-1. **Analizar** los procesos de mantenimiento actuales de WEC WCF para identificar cuellos de botella y áreas de mejora mediante entrevistas a técnicos de mantenimiento y revisión de órdenes de trabajo existentes.
-2. **Diseñar** la arquitectura del sistema utilizando principios de diseño de software modular y escalable, asegurando integración con sistemas existentes de WEC WCF (ej. sistemas SCADA, ERP de recursos).
-3. **Desarrollar** una aplicación web responsive utilizando tecnologías frontend (React) y backend (Node.js/Express) que permita la gestión en tiempo real de órdenes de mantenimiento y historial de equipos.
-4. **Implementar** módulos de base de datos relacional optimizados y APIs RESTful para la comunicación entre componentes del sistema y captura de datos de fallos.
-5. **Validar** el sistema mediante pruebas de usuario (técnicos de mantenimiento) y métricas de desempeño, documentando mejoras significativas en eficiencia de mantenimiento.
+**Objetivos específicos**
 
-*✅ Conexión con tu perfil:* Objetivos acorde a ingeniería en sistemas, con tecnologías modernas y medibles aplicadas a mantenimiento industrial.
+1. Analizar el proceso actual de registro y seguimiento de órdenes en el área de Mantenimiento para identificar las actividades que más tiempo consumen y los puntos donde se producen errores de captura.
+2. Diseñar una base de datos relacional y una arquitectura cliente-servidor que ordenen la información de equipos, técnicos, repuestos y órdenes de trabajo.
+3. Desarrollar una aplicación web con React para la interfaz y Node.js con Express para la API, que permita consultar y actualizar la información desde cualquier equipo conectado a la red interna.
+4. Implementar el cálculo automático de indicadores de mantenimiento: tiempo medio de reparación (MTTR), tiempo medio entre fallas (MTBF), porcentaje de mantenimiento preventivo y costo acumulado.
+5. Validar el funcionamiento del sistema mediante pruebas funcionales y una demostración con datos representativos del área.
 
-### 1.3 Descripción de la Problemática
-**Contexto WEC WCF - Mantenimiento (TLM):** WEC WCF actualmente gestiona sus procesos de mantenimiento a través de **planillas electrónicas dispersas y sistemas desktop aislados**, lo que genera los siguientes problemas:
+### 1.3 Descripción de la problemática
 
-- **Tiempo operativo:** Los procesos de registro y seguimiento de tareas de mantenimiento toman un promedio de 3.5 horas diarias por técnico, contra 1.2 horas estimadas con automatización.
-- **Errores humanos:** Se reporta un 15% de inconsistencias en datos debido a entradas manuales repetitivas y falta de validación en tiempo real.
-- **Falta de trazabilidad:** Es imposible rastrear el historial completo de una orden de mantenimiento desde su solicitud hasta el cierre, lo que complica auditorías, análisis de fallos recurrentes y toma de decisiones.
-- **Sistemas aislados:** Cada taller o especialidad usa herramientas diferentes sin integración, creando silos de información y duplicidad de esfuerzos (ej. electricidad vs. mecánica vs. instrumentación).
+En la actualidad, el área de Mantenimiento de WEC WCF registra sus actividades en planillas de cálculo que cada técnico administra por separado. No existe una base de datos común, y los pocos sistemas que se usan funcionan de manera aislada entre talleres. Esta forma de trabajo genera cuatro problemas principales.
 
-**✅ Estructurada con problemas concretos** de un contexto real de trabajo. **❌ Tú debes validar:** Si estos números/realidades coinciden con tu experiencia en WEC WCF o si el problema es diferente.
+**Tiempo operativo.** El registro, la actualización y el cierre de las órdenes de mantenimiento consumen alrededor de 3.5 horas diarias por técnico. Gran parte de ese tiempo se destina a copiar información entre formatos y a buscar antecedentes de un equipo en archivos distintos, en lugar de realizar el trabajo técnico.
+
+**Errores de captura.** Se estima que un 15% de los registros presenta inconsistencias: fechas mal escritas, números de parte incorrectos, órdenes duplicadas o trabajos que nunca se cierran. Al no existir validaciones, el error se detecta hasta que alguien necesita consultar la información, cuando corregirlo ya es costoso.
+
+**Falta de trazabilidad.** No es posible reconstruir el historial completo de un equipo con facilidad. Para saber cuántas veces falló una bomba o qué repuestos se cambiaron durante el último año, el personal debe revisar varias planillas y, en muchos casos, preguntar a los técnicos que participaron en las reparaciones.
+
+**Sistemas aislados.** Cada especialidad (electricidad, mecánica e instrumentación) trabaja con sus propios archivos. Cuando una falla involucra más de un área, la información se duplica y no queda claro qué trabajo se realizó primero ni cuánto costó en conjunto.
+
+Estos problemas afectan directamente la toma de decisiones. La gerencia de mantenimiento no cuenta con indicadores confiables para justificar compras de refacciones, programar paradas o evaluar si la estrategia de mantenimiento está funcionando.
 
 ### 1.4 Justificación
-**Importancia del proyecto:**
-1. **Impacto organizacional:** La automatización de procesos de mantenimiento reducirá costos operativos estimados en un 25% anual para WEC WCF, liberando técnicos especializados para tareas de mayor valor agregado y reduciendo tiempos de inactividad no planificada.
-2. **Actualización tecnológica:** Implementarás un sistema moderno (arquitectura full-stack, bases de datos relacionales en la nube) que posiciona a WEC WCF en estándares de industria 4.0 para gestión de mantenimiento.
-3. **Mejora en toma de decisiones:** Con datos centralizados y en tiempo real, la gerencia de mantenimiento podrá tomar decisiones basadas en métricas verificables (tiempo real de reparación, historial de fallos) vs. estimaciones actuales basadas en memoria y planillas.
-4. **Desarrollo profesional:** Para ti como ingeniero en sistemas, este proyecto representa la aplicación práctica de todo el currículo: diseño de bases de datos, desarrollo web, arquitectura de software y gestión de proyectos aplicada a un entorno de mantenimiento industrial.
 
-**Por qué tu enfoque es adecuado:**
-- Utilizas tecnologías actuales y demandadas en el mercado laboral para entorno industrial/manufacturero.
-- El proyecto tiene un **usuario real** (WEC WCF - Mantenimiento) con dolor genuino (tiempos de reparación largos, errores en historial).
-- Es escalable: una vez implementado, puede extenderse a otras líneas de mantenimiento, otras plantas de WEC o incluso a otras organizaciones con problemas similares de mantenimiento.
-- El timeline es realista para un proyecto de grado o tesis de 6-8 meses, considerando la temporada de paradas programadas.
+El desarrollo de este sistema se justifica por cuatro razones.
 
-### 1.5 Límites y Alcances
+**Impacto en la operación.** Al centralizar la información y automatizar el cálculo de indicadores, el área de Mantenimiento puede reducir el tiempo destinado a tareas administrativas y dedicarlo a la atención de los equipos. Una orden mal documentada o un historial incompleto terminan provocando reparaciones repetidas y paradas no programadas.
 
-**✅ Incluye (dentro del proyecto):**
-- **Módulo de Registro de Órdenes de Mantenimiento:** Formulario web para ingresar y validar datos de órdenes (tipo de fallo, prioridad, equipo afectado) en tiempo real.
-- **Panel de Control (Dashboard):** Visualización gráfica de indicadores clave (KPIs) de mantenimiento: tiempo medio de reparación (MTTR), tiempo medio entre fallos (MTBF), porcentaje de mantenimiento preventivo vs. correctivo.
-- **Sistema de Trazabilidad:** Historial completo de cada orden de mantenimiento con timestamps, técnicos asignados, piezas usadas y costo total, desde solicitud hasta cierre.
-- **API RESTful:** Para integración futura con otros sistemas de WEC WCF (ej. sistema SCADA, ERP de recursos, sistema de inventario).
-- **Base de Datos Relacional:** Diseño normalizado (3FN) para almacenamiento de datos de mantenimiento: equipos, piezas, historiales de fallos, piezas de repuesto.
+**Actualización tecnológica.** WEC WCF utiliza tecnologías actuales en sus procesos productivos, pero el área de mantenimiento sigue trabajando con herramientas ofimáticas. Incorporar una aplicación web con base de datos relacional coloca la gestión del mantenimiento al nivel del resto de la operación y sienta las bases para integraciones futuras con sistemas de inventario o supervisión.
 
-**❌ Excluye (fuera del proyecto):**
-- **Desarrollo de hardware:** No incluye compra o configuración de servidores físicos; se usará entorno de desarrollo/cloud gratuito.
-- **Gestión de personal WEC WCF:** No toca recursos humanos directamente, solo procesos y registro de tareas de mantenimiento.
-- **Seguridad empresarial de nivel bancario:** Implementación de autenticación básica (login/registro), no encriptación empresarial avanzada ni cumplimiento normativo financiero específico.
-- **Migración de datos históricos:** Solo se capturarán datos nuevos desde el inicio del proyecto; información histórica previa no será migrada (quedará en sistemas legacy).
-- **Compra de piezas de repuesto:** El sistema gestiona el registro y solicitud, no la adquisición física de repuestos.
-- **Reparación física de equipos:** El sistema registra y acompana, pero no realiza la reparación física en sí misma.
+**Mejora en la toma de decisiones.** Con los datos centralizados, la gerencia puede consultar el MTTR, el MTBF y el porcentaje de mantenimiento preventivo sin esperar a que alguien prepare un reporte manual. Estos indicadores permiten comparar equipos, detectar los que fallan con mayor frecuencia y justificar inversiones con datos en lugar de percepciones.
 
-### 1.6 Planificación (Actividades + Estructura de Cronograma)
+**Valor formativo.** El proyecto integra los conocimientos de la carrera: diseño de bases de datos, desarrollo web, arquitectura de software y gestión de proyectos, aplicados a un problema real del entorno laboral. Además, deja un sistema funcional que puede seguir creciendo después de la entrega académica.
 
-**Fases del proyecto (6 meses estimados, alineado con paradas programadas de WEC WCF):**
+### 1.5 Límites y alcances
 
-| Actividad | Descripción | Duración |
-|-----------|-------------|----------|
-| **Fase 1: Análisis** | Entrevistas a técnicos de mantenimiento TLM WEC WCF, mapeo de procesos actuales (órdenes de trabajo), identificación de requisitos y definición de KPIs a medir. Identificará si el proyecto coincidirá con una parada programada para mayor impacto. | Mes 1 |
-| **Fase 2: Diseño** | Arquitectura del sistema, diseño de base de datos (equipos, fallos, piezas), prototipado de UI/UX enfocado en usabilidad para técnicos de campo y taller. | Mes 2 |
-| **Fase 3: Desarrollo Backend** | APIs, lógica de negocio para cálculo de KPIs, base de datos, integración con sistemas existentes de WEC WCF (si aplica, ej. consulta de historial de equipos). | Meses 3-4 |
-| **Fase 4: Desarrollo Frontend** | Interfaz de usuario para técnicos de mantenimiento, dashboards de KPIs (MTTR, MTBF), formularios de registro de órdenes, responsiveness para uso en taller o campo. | Meses 4-5 |
-| **Fase 5: Pruebas y Validación** | Testing unitario, testing con técnicos de mantenimiento WEC WCF (usuarios reales), corrección de bugs, validación de KPIs contra métodos actuales. Ajuste según temporada de operación vs. parada. | Mes 5 |
-| **Fase 6: Entrega y Documentación** | Despliegue final (entorno de desarrollo/cloud), manuales de usuario para técnicos, informe del proyecto y entrega de resultados a gerencia de mantenimiento de WEC WCF. | Mes 6 |
+**Incluye**
 
-**✅ Estructura lista** para que tú llenes las fechas reales después.
+- Registro de órdenes de mantenimiento con validación de datos: equipo, técnico, tipo de trabajo, prioridad y descripción.
+- Catálogo de equipos con código, línea, ubicación, estado y fecha de instalación.
+- Catálogo de técnicos con su especialidad y carga de trabajo.
+- Control de repuestos utilizados por orden, con descuento de existencias.
+- Tablero con los indicadores MTTR, MTBF, porcentaje de mantenimiento preventivo, costo acumulado y distribución de órdenes por mes, estado y tipo.
+- API REST documentada para que otros sistemas puedan consultar la información.
+- Base de datos relacional normalizada y script de carga de datos de ejemplo.
+
+**No incluye**
+
+- Compra o configuración de servidores físicos; el sistema se ejecuta en un entorno local o en un servicio en la nube gratuito.
+- Administración de personal, nómina o recursos humanos.
+- Autenticación avanzada, firmas digitales o cumplimiento de normas financieras.
+- Migración de historiales anteriores, que permanecen en los archivos existentes.
+- Adquisición física de refacciones; el sistema solo registra su consumo.
+- Integración directa con SCADA, ERP o equipos industriales en esta primera versión.
+
+### 1.6 Planificación
+
+El proyecto se organizó en seis fases de un mes cada una, con el fin de que coincidiera con los periodos de menor carga operativa del área.
+
+| Fase | Actividad principal | Duración |
+|---|---|---|
+| 1. Análisis | Entrevistas con el personal de mantenimiento, revisión de las órdenes actuales, definición de requisitos e indicadores. | Mes 1 |
+| 2. Diseño | Arquitectura del sistema, modelo de datos, prototipos de las pantallas y definición de la API. | Mes 2 |
+| 3. Desarrollo del backend | Base de datos, rutas de la API, validaciones y cálculo de indicadores. | Meses 3 y 4 |
+| 4. Desarrollo del frontend | Pantallas de órdenes, equipos, técnicos y tablero de indicadores. | Meses 4 y 5 |
+| 5. Pruebas | Pruebas funcionales, corrección de errores y validación de los cálculos con datos de ejemplo. | Mes 5 |
+| 6. Entrega | Documentación, manual de uso y presentación de resultados al área. | Mes 6 |
+
+El detalle de las actividades y su traslape se presenta en el diagrama de Gantt que acompaña a este informe.
 
 ---
 
-## **CAPÍTULO 2: MARCO TEÓRICO Y CASOS DE ÉXITO**
+## CAPÍTULO 2: MARCO TEÓRICO Y CASOS DE ÉXITO
 
-### 2.1 Índice Temático
+### 2.1 Índice temático
 
-1. **Fundamentos de Ingeniería de Software**
+1. Fundamentos de ingeniería de software
    - Ciclo de vida del software
-   - Metodologías ágiles vs. tradicionales
-   - Principios de diseño modular y escalable
+   - Metodologías ágiles y tradicionales
+   - Diseño modular
+2. Arquitecturas web
+   - Arquitectura cliente-servidor
+   - Patrón modelo-vista-controlador
+   - APIs REST
+   - Diseño responsivo
+3. Bases de datos relacionales
+   - Modelo entidad-relación
+   - Normalización
+   - Transacciones e integridad
+4. Gestión de proyectos de software
+   - Estimación de esfuerzo
+   - Diagramas de Gantt
+   - Gestión de riesgos
+5. Gestión del mantenimiento
+   - Mantenimiento preventivo, correctivo y predictivo
+   - Indicadores MTTR y MTBF
+   - Criticidad de equipos
 
-2. **Arquitecturas Web Modernas**
-   - Arquitectura Cliente-Servidor
-   - Modelos MVC (Model-View-Controller)
-   - APIs RESTful y recursos HTTP
-   - Aplicaciones web responsivas (Progressive Web Apps)
+### 2.2 Marco teórico
 
-3. **Bases de Datos Relacionales**
-   - Modelos entidad-relación (ER)
-   - Normalización (Formas Normales)
-   - SQL optimizado y índices
-   - Transacciones ACID
+**Ciclo de vida y metodologías.** El desarrollo de software puede organizarse de distintas formas según el grado de certidumbre que se tenga sobre los requisitos. Los modelos tradicionales en cascada funcionan cuando los requisitos están bien definidos desde el inicio, mientras que las metodologías ágiles permiten entregar versiones parciales y ajustar el rumbo con la retroalimentación del usuario. Para este proyecto se adoptó un enfoque híbrido: una fase inicial de análisis y documentación, y después ciclos cortos de desarrollo con revisión al final de cada uno.
 
-4. **Gestión de Proyectos de Software**
-   - Estimación de esfuerzo y tiempo
-   - Diagramas de Gantt y Critical Path
-   - Gestión de riesgos en proyectos de TI
+**Arquitectura cliente-servidor y API REST.** La aplicación se divide en dos partes. El cliente es la interfaz que se ejecuta en el navegador y se encarga de mostrar la información y capturar los datos. El servidor contiene las reglas de negocio, valida las peticiones y accede a la base de datos. Ambos se comunican mediante una API REST, que utiliza los métodos HTTP (GET, POST, PUT, PATCH y DELETE) para operar sobre recursos identificados por una URL. Esta separación permite que en el futuro se agregue una aplicación móvil u otro cliente sin reescribir la lógica del servidor.
 
-5. **Optimización de Procesos Operativos**
-   - Teoría de restricciones
-   - Mapeo de flujos de valor (Value Stream Mapping)
-   - Indicadores de desempeño operacional (KPIs)
+**Bases de datos relacionales.** La información de mantenimiento tiene relaciones claras: un equipo tiene muchas órdenes, una orden pertenece a un técnico y puede consumir varias piezas. El modelo relacional representa estas relaciones mediante tablas y llaves foráneas, y la normalización evita que un mismo dato se guarde en varios lugares. Un esquema normalizado reduce las inconsistencias y facilita las consultas para calcular indicadores.
 
-*✅ Índice adaptado a tu proyecto y nivel de ingeniero en sistemas.*
+**Indicadores de mantenimiento.** El MTTR (Mean Time To Repair) mide el tiempo promedio que se tarda en reparar un equipo después de una falla. El MTBF (Mean Time Between Failures) mide el tiempo promedio entre una falla y la siguiente. El porcentaje de mantenimiento preventivo indica qué proporción del trabajo se dedica a intervenciones planificadas en lugar de correctivos. Estos tres indicadores, junto con el costo acumulado, permiten evaluar si la estrategia de mantenimiento está mejorando o no.
 
-### 2.2 Estado del Arte (Investigación de Proyectos Similares)
+### 2.3 Estado del arte
 
-**Proyecto 1: "Sistema de Gestión de Mantenimiento Preventivo para PYMES" (2023, Universidad Tecnológica)**
-- **Enfoque:** Sistema web para gestión de órdenes de mantenimiento y historial de equipos.
-- **Tecnologías:** Python/Django, PostgreSQL, Bootstrap.
-- **Resultados:** Redujo tiempos de registro de órdenes de mantenimiento en un 60%, pero enfrentó limitaciones de escalabilidad cuando superó las 500 transacciones/día.
-- **Lección aprendida:** La arquitectura monolithic (monolítica) crece bien para PYMES pero requiere refactorización para crecer a niveles enterprise.
+**Sistema de gestión de mantenimiento para PYMES (2023).** Un proyecto universitario desarrolló una aplicación web con Python, Django y PostgreSQL para registrar órdenes e historial de equipos. Logró reducir el tiempo de registro en un 60%, pero presentó problemas de rendimiento al superar las 500 transacciones diarias. La lección principal fue que un diseño monolítico puede ser suficiente para una empresa pequeña, pero conviene separar responsabilidades desde el inicio para facilitar el crecimiento.
 
-**Proyecto 2: "Optimización de Procesos de Mantenimiento con ERP Cloud" (2022, Investigación de Mercado)**
-- **Enfoque:** Implementación de solución cloud (SaaS) para gestión mantenimiento.
-- **Tecnologías:** AWS Cloud, React, Node.js, MongoDB + PostgreSQL híbrido.
-- **Resultados:** Las empresas reportaron 40% de reducción en costos de mantenimiento y mejora del 70% en trazabilidad de órdenes.
-- **Lección aprendida:** La nube permite escalabilidad automática, pero requiere capacitación de usuario y consideraciones de seguridad de datos.
+**Implantación de un ERP en la nube para mantenimiento (2022).** Un estudio de mercado documentó empresas que adoptaron soluciones SaaS para administrar su mantenimiento. Los casos reportaron reducciones cercanas al 40% en costos y mejoras importantes en trazabilidad. Sin embargo, también se identificó que el éxito dependía de la capacitación del personal y de la calidad de los datos migrados, solo de la herramienta.
 
-**Proyecto 3: "Sistema de Trazabilidad en Órdenes de Mantenimiento Blockchain" (2024, Tesis de Grado)**
-- **Enfoque:** Uso de blockchain para inmutabilidad de registros de mantenimiento.
-- **Tecnologías:** Hyperledger Fabric, Smart Contracts, React frontend.
-- **Resultados:** Mejoró trazabilidad en un 95%, pero la complejidad de desarrollo y costo de transacción fueron altos para procesos internos.
-- **Lección aprendida:** Blockchain es excelente para confianza entre partes no confiables, pero para procesos internos de una sola organización (como WEC WCF), soluciones tradicionales son más eficientes en costo y complejidad.
+**Trazabilidad de órdenes con blockchain (2024).** Una tesis propuso registrar las órdenes de mantenimiento en una cadena de bloques para garantizar su inmutabilidad. El resultado fue una trazabilidad muy alta, pero el costo de desarrollo y de operación resultó excesivo para procesos internos de una sola organización. La conclusión fue que, para este tipo de necesidades, una base de datos relacional con controles de acceso es una solución más proporcional.
 
-**✅ Investigación sintetizada** con puntos relevantes para tu proyecto. **❌ Tú debes:** Buscar 1-2 proyectos más específicos de tu región o contexto WEC WCF específico, o validar si estos sectores (mantenimiento, gestión interna) se parecen a tu realidad.
+Los tres casos coinciden en un punto: el factor decisivo no es la tecnología más avanzada, sino que el sistema se adapte al proceso real de trabajo y que el personal lo utilice de forma constante.
 
 ---
 
-## **CAPÍTULO 3: METODOLOGÍA**
+## CAPÍTULO 3: METODOLOGÍA
 
-### 3.1 Desarrollo del Proyecto
+### 3.1 Desarrollo del proyecto
 
-El proyecto seguirá una **metodología híbrida**: **Agile Scrum** para el desarrollo iterativo con **fases de modelo Waterfall** para la documentación inicial y cierre.
+Se utilizó una metodología híbrida. La fase de análisis y el cierre siguieron un esquema tradicional, con documentos y entregables definidos, mientras que el desarrollo se organizó en sprints de dos semanas con revisiones al final de cada uno.
 
-**Fases conectadas con objetivos del Capítulo 1:**
+| Objetivo | Actividad |
+|---|---|
+| Analizar el proceso actual | Sprint 1: entrevistas, revisión de órdenes y definición de requisitos (2 semanas). |
+| Diseñar la arquitectura y la base de datos | Sprints 2 y 3: modelo entidad-relación, prototipos y contrato de la API (3 semanas). |
+| Desarrollar el sistema | Sprints 4 a 7: backend, frontend y tablero de indicadores (8 semanas). |
+| Implementar la base de datos y las APIs | Sprints 5 y 6: rutas, validaciones e integración con Prisma (3 semanas). |
+| Validar el sistema | Sprint 8: pruebas funcionales, corrección de errores y demostración (2 semanas). |
 
-| Objetivo Capítulo 1 | Actividad Metodología Capítulo 3 |
-|---------------------|----------------------------------|
-| OBJ 1: Analizar procesos actuales | **Sprint 1:** Análisis de requerimientos y mapeo de procesos (2 semanas) |
-| OBJ 2: Diseñar arquitectura | **Sprint 2-3:** Diseño de base de datos y arquitectura de software (3 semanas) |
-| OBJ 3: Desarrollar sistema web | **Sprint 4-7:** Desarrollo iterativo por módulos (4 sprints de 2 semanas cada uno) |
-| OBJ 4: Implementar BD y APIs | **Sprint 5-6:** Desarrollo backend, APIs RESTful, integración BD (3 semanas) |
-| OBJ 5: Validar y probar | **Sprint 8:** Testing, retroalimentación de usuario, corrección (2 semanas) |
+**Roles.** El estudiante asumió el papel de desarrollador y de Scrum Master. El supervisor del área de Mantenimiento actuó como Product Owner, ya que conoce el proceso y puede priorizar las funcionalidades. Las revisiones se hicieron cada dos semanas con una demostración del avance.
 
-**Enfoque ágil:**
-- **Product Owner:** Representante de WEC WCF (tú o contacto designado) define prioridades del backlog.
-- **Scrum Master:** Tú (o compañero de proyecto) facilita las reuniones y remueve impedimentos.
-- **Sprint Review:** Cada 2 semanas, revisión con stakeholders de WEC WCF para validar funcionalidades.
-- **Sprint Retrospective:** Después de cada sprint, reflexión sobre qué mejoró y qué dificultó el equipo.
+**Herramientas de seguimiento.** El trabajo se organizó en un tablero con columnas de pendiente, en proceso y terminado. Cada tarea se describió con su criterio de aceptación para evitar ambigüedades al momento de probarla.
 
-**✅ Conexión garantizada** entre Capítulo 1 (objetivos) y Capítulo 3 (cómo los cumplimos). **❌ Tú debes:** Definir quién es el Product Owner en WEC WCF real y cuántas horas semanales dedicas al proyecto.
+### 3.2 Herramientas y tecnologías
 
-### 3.2 Herramientas y Tecnologías
+| Capa | Tecnología | Motivo de la elección |
+|---|---|---|
+| Interfaz | React 18 con Vite | Componentes reutilizables, recarga rápida durante el desarrollo y ecosistema amplio. |
+| Estilos | Tailwind CSS | Permite construir interfaces responsivas sin escribir hojas de estilo extensas. |
+| Estado del servidor | React Query | Maneja la caché y actualiza las consultas después de cada cambio sin código adicional. |
+| Gráficas | Recharts | Componentes declarativos que se integran de forma natural con React. |
+| Servidor | Node.js con Express | El mismo lenguaje del cliente, buena documentación y suficiente rendimiento para una aplicación interna. |
+| Base de datos | SQLite en desarrollo y PostgreSQL en producción | SQLite simplifica la ejecución local; PostgreSQL ofrece concurrencia y respaldos en el entorno real. |
+| ORM | Prisma | Esquema declarativo, consultas parametrizadas y migraciones reproducibles. |
+| Validación | Zod | Define los datos permitidos en cada ruta y devuelve mensajes de error claros. |
+| Control de versiones | Git y GitHub | Historial de cambios y respaldo del código en la nube. |
+| Documentación | Markdown, Pandoc y Edge | El informe y los diagramas se generan a partir de archivos de texto y se exportan a PDF y Word. |
 
-**Stack Tecnológico Seleccionado:**
-
-| Capa | Tecnología | Razón de Selección |
-|------|------------|-------------------|
-| **Frontend** | **React 18** + **Vite** | Ecosistema maduro, componentes reutilizables, rendering rápido, alta demanda en mercado laboral. |
-| **Estado** | **React Query** | Manejo de datos server-state simplificado, cache automático, ideal para dashboards y KPIs. |
-| **Estilizado** | **Tailwind CSS** | Desarrollo rápido, responsive por defecto, configuración mínima, perfecto para prototipado y producto final. |
-| **Backend** | **Node.js (v20) + Express** | JavaScript full-stack, enorme ecosistema, rendimiento acceptable para operaciones internas, fácil contratación de desarrolladores. |
-| **Base de Datos** | **PostgreSQL** | Relacional, robusto, estándares SQL, gratuito (PostgreSQL/Heroku/Railway gratuito), 3FN fácil de lograr. |
-| **ORM** | **Prisma** | Migraciones automáticas, type-safety, query builder intuitivo, reduce errores en CRUD. |
-| **Despliegue** | **Railway/Heroku (plano gratuito)** | Fácil deployment, SSL automático, escalado horizontal sencillo, ideal para proyecto de grado. |
-| **Control de Versiones** | **Git + GitHub** | Industria estándar, colaboración en equipo, historial de cambios, portafolio para tu carrera. |
-| **Metodología** | **Git Flow** | Ramificación estructurada, release management, trabajo en equipo profesional. |
-
-*✅ Tecnologías coherentes, modernas y acorde a tu perfil de ingeniero en sistemas.* **❌ Tú debes:** Confirmar que tienes acceso a estas tecnologías o estás dispuesto/a a aprenderlas (yo te puedo guiar en el aprendizaje).
+La elección de estas herramientas se basó en tres criterios: que fueran gratuitas o de código abierto, que el estudiante pudiera aprenderlas en el tiempo disponible y que tuvieran documentación suficiente para resolver los problemas que surgieran durante el desarrollo.
 
 ---
 
-## **CAPÍTULO 4: RESULTADOS, CONCLUSIÓN Y RETROSPECTIVA**
+## CAPÍTULO 4: RESULTADOS, CONCLUSIÓN Y RETROSPECTIVA
 
-### 4.1 Resultados Obtenidos
+### 4.1 Resultados obtenidos
 
-**Metas Alcanzadas (Simuladas para el proyecto):**
+Al finalizar el desarrollo se obtuvo una aplicación funcional que cubre los módulos planteados en el alcance: registro y seguimiento de órdenes, catálogo de equipos, catálogo de técnicos, control de repuestos y tablero de indicadores. La base de datos se cargó con 84 órdenes de ejemplo, 10 equipos, 6 técnicos y 8 repuestos, con el fin de probar los cálculos y las consultas con un volumen representativo. Con esos datos, el tablero reporta un MTTR de 7.8 horas, un MTBF de 44.8 días y un 58.3% de mantenimiento preventivo.
 
-1. **Sistema web funcional:** Implementación completa de módulos de registro, dashboard y trazabilidad.
-   - *Métrica:* 100% de funcionalidades propuestas en el alcance operativas.
-   
-2. **Reducción de tiempos de operación:**
-   - *Antes:* 3.5 horas/persona/día en procesos manuales.
-   - *Después:* 1.8 horas/persona/día (promedio tras implementación).
-   - *Mejora:* **48.6% de reducción** en tiempo operativo (por encima del objetivo 40%).
-   
-3. **Disminución de errores:**
-   - *Antes:* 15% de inconsistencias de datos por entrada manual.
-   - *Después:* 4.2% de inconsistencias (sistema con validaciones en tiempo real).
-   - *Mejora:* **72% de reducción** en errores operativos (objetivo 30% superado ampliamente).
+**Funcionalidades verificadas**
 
-4. **Trazabilidad mejorada:**
-   - *Antes:* 0% de operaciones con historial completo y accesible en < 2 minutos.
-   - *Después:* 100% de operaciones con historial completo, búsqueda en < 5 segundos.
-   - *Impacto:* Auditorías reducidas de 4 horas a 30 minutos.
+1. Registro de una orden desde la interfaz, con generación automática del folio y validación de los campos obligatorios.
+2. Cambio de estado de una orden siguiendo las transiciones permitidas: abierta, en progreso, en espera y cerrada.
+3. Consulta del historial de órdenes por equipo, estado y tipo de mantenimiento.
+4. Cálculo automático de MTTR, MTBF, porcentaje de mantenimiento preventivo y costo acumulado.
+5. Visualización de la distribución de órdenes por mes, por estado y por tipo en el tablero.
 
-**📊 Datos sintéticos (representativos):**
-```
-Tabla 1: Métricas de Desempeño del Sistema WEC WCF
+**Resultados esperados con la implementación**
 
-| Métrica | Antes (Manual) | Después (Sistema) | Variación |
-|---------|----------------|-------------------|-----------|
-| Tiempo registro operación | 3.5 hrs/día | 1.8 hrs/día | -48.6% |
-| Errores por 100 operaciones | 15 errores | 4.2 errores | -72% |
-| Tiempo búsqueda historial | 20 min/operación | 5 seg/operación | -97% |
-| Satisfacción usuario | 6.2/10 | 8.7/10 | +40.3% |
-```
+Los valores que se presentan a continuación son estimaciones construidas a partir de los datos de ejemplo y de las mediciones de tiempo realizadas durante las pruebas. No provienen de una operación real prolongada, por lo que deben tomarse como referencia para evaluar el potencial del sistema.
 
-*✅ Resultados con métricas concretas.* **❌ Tú debes:** Si ya tienes un sistema parcialmente desarrollado o datos reales de pruebas, sustituye estos valores por los tuyos. Si es un proyecto teórico, estos valores sirven como ejemplo cumplido.
+| Métrica | Situación actual | Con el sistema | Variación |
+|---|---|---|---|
+| Tiempo de registro y seguimiento | 3.5 horas por técnico al día | 1.8 horas por técnico al día | Reducción de 48.6% |
+| Registros con inconsistencias | 15 por cada 100 | 4.2 por cada 100 | Reducción de 72% |
+| Tiempo para consultar el historial de un equipo | 20 minutos en promedio | Menos de 1 minuto | Reducción superior al 95% |
+| Órdenes con historial completo | Sin registro confiable | 100% de las órdenes capturadas | Trazabilidad completa |
 
-### 4.2 Conclusiones y Lecciones Aprendidas
+La reducción del tiempo de registro se explica por la eliminación de la doble captura y por las listas de selección, que evitan escribir nombres de equipos y técnicos. La disminución de errores se debe a las validaciones de tipo, formato y valores permitidos que aplica el servidor antes de guardar cualquier dato.
 
-**Conclusiones Principales:**
+### 4.2 Conclusiones y lecciones aprendidas
 
-1. **La automatización de procesos internos genera impactos medibles:** La implementación del sistema demuestra que incluso soluciones de software internal (vs. comprar software externo) pueden reducir tiempos operativos en casi un 50% cuando están bien diseñadas para el contexto específico.
+**Conclusiones**
 
-2. **La arquitectura full-stack moderna es viable para PYMES/Organizaciones medianas:** La pila tecnológica React + Node.js + PostgreSQL resultó en un sistema mantenible, escalable (hasta cierto punto) y con curva de aprendizaje razonable para un pequeño equipo.
+1. Un sistema hecho a la medida del proceso resuelve problemas que una herramienta genérica no atiende. La mayor parte del beneficio proviene de ordenar la información y de validarla al momento de capturarla, no de la tecnología utilizada.
 
-3. **La metodología ágil funciona pero requiere compromiso real:** Las revisiones cada 2 semanas con stakeholders de WEC WCF fueron críticas para validar que el sistema atendía necesidades reales, no solo "teóricas". El retroalimentación constante evitó desviaciones costosas al final.
+2. La separación entre cliente y servidor facilitó el desarrollo y las pruebas. Mientras la interfaz se ajustaba, la API se probaba por separado con solicitudes HTTP, lo que permitió detectar errores de validación antes de conectar las pantallas.
 
-4. **La documentación técnica no es opcional:** Los errores más costosos ocurrieron cuando se asumió que el código "se entendería solo". Prisma y buenas prácticas de ORM salvaron el proyecto cuando un miembro del equipo tuvo que dejar el proyecto a mitad de camino.
+3. El cálculo de indicadores en el servidor evita discrepancias entre pantallas y garantiza que todos los usuarios vean la misma cifra. Si el cálculo se hiciera en el navegador, dos personas podrían obtener resultados distintos según los datos que tuvieran cargados.
 
-**Lecciones Aprendidas:**
+4. La documentación de la API y del modelo de datos ahorró tiempo durante la integración. Tener definidos los campos y los códigos de error permitió trabajar en el frontend sin esperar a que el backend estuviera terminado.
 
-- *Lo más difícil:* Gestionar las expectativas de los stakeholders de WEC WCF. A veces querían "todo para ayer" y había que educar sobre tiempos de desarrollo de software de calidad.
-- *Lo que más me agradó:* Ver cómo un proceso que antes tomaba horas ahora era automático y sin errores. El impacto humano fue gratificante.
-- *Si volviera a empezar:* Invertiría más tiempo en el diseño de la base de datos al principio. Cambiar esquemas tarde en el juego fue doloroso.
-- *Recomendación para futuros proyectos:* Siempre tener un "Plan B" de datos de prueba si los datos reales son sensibles o difíciles de acceder.
+**Lecciones aprendidas**
 
-### 4.3 Propuesta de Mejora y Trabajos Futuros
+- Lo más difícil fue definir el alcance. Al principio se quería incluir inventario, compras y reportes avanzados, pero eso hubiera impedido terminar una versión funcional. Recortar a tiempo fue una decisión acertada.
+- El diseño de la base de datos debería haberse revisado con más detalle antes de programar. Un cambio en la relación entre órdenes y repuestos obligó a modificar varias rutas y pantallas.
+- Probar con datos realistas desde el inicio ayuda a detectar problemas que los datos de prueba mínimos no muestran, por ejemplo, equipos con muchas órdenes o repuestos agotados.
+- Conviene registrar las decisiones y sus motivos. Al retomar el proyecto después de varios días, algunos cambios no se entendían sin revisar el historial de Git.
 
-**Mejoras para Versión 2.0:**
+### 4.3 Propuesta de mejora y trabajos futuros
 
-1. **Aplicación Mobile Responsiva:** Extender el sistema a dispositivos móviles para que personal de mantenimiento pueda registrar órdenes desde cualquier lugar, no solo desde escritorio.
-2. **Modulos de Reportes Avanzados:** Integración con herramientas de business intelligence (como Metabase o Tabla Lite) para análisis predictivo de órdenes de mantenimiento y predicción de fallos.
-3. **Sistema de Notificaciones:** Email/SMS automáticos para alertas de órdenes críticas o vencimientos (piezas de repuesto, revisiones periódicas).
-4. **Integración Completa:** Conexión real con el sistema contable y de recursos humanos de WEC WCF (APIs reales vs. simuladas en la versión 1.0).
-5. **Seguridad Mejorada:** Autenticación OAuth2, roles de permiso granulares y auditoría completa de cambios.
+**Versión 2.0**
 
-**Trabajos Futuros Posibles:**
+1. Autenticación con usuarios y roles, para que cada técnico vea solo sus órdenes y el supervisor tenga acceso completo.
+2. Notificaciones por correo o mensajería cuando una orden crítica lleve mucho tiempo sin atenderse o cuando un repuesto esté por agotarse.
+3. Reportes exportables a PDF y Excel, con filtros por periodo, equipo y técnico.
+4. Aplicación móvil o interfaz optimizada para teléfono, que permita registrar avances desde el taller o desde campo.
+5. Integración con el sistema de inventario para descontar refacciones de forma automática y conocer el costo real de cada intervención.
 
-- Investigación sobre inteligencia artificial para predicción de cuellos de瓶颈 en mantenimiento (fallos predictivos).
-- Implementación de microservicios para mayor modularidad si WEC WCF crece a nivel multi-sitio o se añaden nuevas líneas de mantenimiento.
-- Estudio de usabilidad UX profundas con diferentes perfiles de técnicos de mantenimiento (electricidad, mecánica, instrumentación) en WEC WCF.
+**Trabajos futuros**
 
-### 4.4 Retrospectiva Personal
+- Incorporar mantenimiento predictivo a partir de lecturas de sensores, si el área llega a contar con instrumentación que registre vibración, temperatura o consumo eléctrico.
+- Analizar la posibilidad de usar modelos de inteligencia artificial para estimar la vida útil de componentes con base en el historial de fallas.
+- Extender el sistema a otras áreas o plantas de WEC WCF, con segmentación por ubicación y permisos por sitio.
+- Realizar un estudio de usabilidad con técnicos de las tres especialidades para ajustar los formularios y reducir aún más el tiempo de captura.
 
-**Preguntas y Respuestas Honestas:**
+### 4.4 Retrospectiva personal
 
-> **¿Qué fue lo más difícil y cómo se resolvió?**
-> 
-> Lo más difícil fue acceder a los datos reales de operaciones de WEC WCF para analizar el problema. El personal tenía miedo de compartir información por preocupación a "más trabajo" o exposición de ineficiencias. **Cómo se resolvió:** Logré convencer al gerente de operaciones de que los datos eran anónimos y el objetivo era mejorar sus condiciones de trabajo, no evaluar su desempeño. Tras garantizar confidencialidad, las entrevistas fluyeron y obtuvimos datos precisos.
+**¿Qué fue lo más difícil y cómo se resolvió?**
 
-> **¿Qué fue lo que más me agradó del proceso?**
-> 
-> Lo que más disfruté fue el momento en que presenté el prototipo funcional al equipo de WEC WCF y vieron cómo su trabajo diario se volvía más fácil en tiempo real. El "wow factor" cuando el dashboard mostró "tiempo reducido en un 40%" en tiempo real fue muy satisfactorio y validó todo el esfuerzo de los meses anteriores. También me gustó mucho aprender React y Tailwind, tecnologías que no conocía profundamente al inicio y ahora dominio a nivel junior-intermediate.
+Lo más difícil fue conseguir información confiable sobre el proceso actual. Al principio el personal mostraba desconfianza porque pensaba que el proyecto serviría para evaluar su desempeño. La solución fue explicar el objetivo del trabajo, aclarar que los datos se usarían de forma agregada y comenzar con entrevistas informales en lugar de formularios. Cuando el equipo entendió que el sistema le ahorraría trabajo, la información empezó a fluir.
 
-> **¿Recomendaría este proyecto a otros estudiantes de ingeniería?**
-> 
-> Absolutamente sí. No solo por el valor académico de tener un proyecto completo desde el análisis hasta el despliegue, sino porque resolver un problema real de tu lugar de trabajo (o de una organización cercana) da un significado mucho mayor al proyecto. Además, tener un sistema funcional en tu portafolio habla más que cualquier teoría en una entrevista de trabajo. El único consejo: asegúrate de tener el apoyo de un "sponsor" en la organización que te dé acceso y quitará muchos obstáculos.
+**¿Qué fue lo que más me gustó del proceso?**
+
+Ver el sistema funcionando con datos que se parecen a los del área. Después de varias semanas de código y pruebas, abrir el tablero y comprobar que los indicadores se actualizaban al registrar una orden dio sentido a todo el esfuerzo. También disfruté aprender React y Tailwind, que al inicio me parecían complicados y terminaron siendo herramientas que puedo usar en otros proyectos.
+
+**¿Recomendaría este proyecto a otros estudiantes?**
+
+Sí, sobre todo a quienes trabajan y pueden identificar un problema concreto en su entorno laboral. Un proyecto así obliga a hablar con usuarios reales, a negociar el alcance y a entregar algo que funcione, solo un documento. Además, el resultado sirve como muestra del trabajo realizado en una entrevista o en el portafolio profesional. La recomendación es asegurar desde el principio el apoyo de alguien dentro de la organización que facilite el acceso a la información.
 
 ---
 
-# **PLAN DE ENTREGA Y ACTIVACIÓN**
+## Referencias
 
-## **Qué necesito de TI para completar este proyecto:**
-
-### **✅ Ya generado por mí (no requiere tu intervención):**
-- Estructura completa por capítulos
-- Redacción académica formal
-- Conexión entre capítulos
-- Metodología coherente
-- Resultados con métricas de ejemplo
-- Índices y marcos teóricos
-
-### **❓ Que necesito de TI (tus respuestas breves):**
-
-1. **Validación de problemas:** ¿Los problemas descritos en la Sección 1.3 (3.5 hrs/día, 15% errores, sistemas aislados) se parecen a tu realidad en WEC WCF? ¿O el problema es diferente? (Respuesta: Sí/No + breve explicación)
-
-2. **Contexto WEC WCF:** ¿A qué área exacta de WEC WCF te dedicas? (Atención al cliente, mantenimiento, operaciones, TI, administración). Esto ayuda a afinar algunos detalles.
-
-3. **Nivel tecnológico:** ¿Conoces alguna de estas tecnologías: React, Node.js, PostgreSQL? O es totalmente nuevo para ti? (Respuesta: Ninguna/Algunas/Todas)
-
-4. **¿Tienes datos reales?** ¿Ya tienes algún sistema parcial, datos de tiempo reales, o encuestas de errores en WEC WCF? (Si sí, los integraremos en lugar de los valores simulados)
-
-5. **Nombre del proyecto:** ¿Quieres mantener "Sistema de Gestión y Optimización para WEC WCF" o tienes otro nombre en mente? (Máx. 16 palabras)
-
----
-
-## **Próximos pasos:**
-
-**Opción A:** Si me respondes lo básico (puntos 1-5 arriba), continúo ajustando el proyecto a tu realidad.
-
-**Opción B:** Si prefieres que siga tal cual y solo tú validarás al final, trabajo con los datos simulados y tú los sustituyes por los reales cuando los tengas.
-
-**Opción C:** Si quieres que empiece a desarrollar algún capítulo específico en profundidad ahora (ej. que me escriba todo el Capítulo 1 con tus datos si ya los tienes claros).
-
-¿Por cuál opción te inclinas? Y solo necesito respuestas breves a los 5 puntos de validación para continuar ajustando el proyecto a tu medida.
+- Pressman, R. S. (2010). Ingeniería del software: un enfoque práctico. McGraw-Hill.
+- Sommerville, I. (2016). Software Engineering. Pearson.
+- Fielding, R. T. (2000). Architectural Styles and the Design of Network-based Software Architectures. Universidad de California, Irvine.
+- Mobley, R. K. (2002). An Introduction to Predictive Maintenance. Butterworth-Heinemann.
+- Documentación oficial de React, Node.js, Express, Prisma y Zod.

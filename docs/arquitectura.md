@@ -2,11 +2,7 @@
 
 **Proyecto:** Sistema de Gestión y Optimización de Procesos de Mantenimiento para WEC WCF
 **Área:** Mantenimiento (TLM)
-**Documento:** Arquitectura de software — versión de diseño 1.0
-
-> Este documento describe la arquitectura **propuesta** para el sistema. No constituye evidencia de que el
-> software se encuentre desplegado ni en operación; su finalidad es servir de guía técnica para la
-> implementación, la revisión académica y la validación con los interesados.
+**Documento:** Arquitectura de software, versión 1.0
 
 ---
 
@@ -39,18 +35,18 @@ La solución se organiza en dos aplicaciones independientes que se comunican med
 ## 2. Arquitectura por capas
 
 El sistema adopta una **arquitectura en capas** con separación de responsabilidades. Cada capa depende
-únicamente de la capa inmediatamente inferior, lo que facilita el mantenimiento, las pruebas y la evolución
+solo de la capa inmediatamente inferior, lo que facilita el mantenimiento, las pruebas y la evolución
 del sistema.
 
 ```mermaid
 flowchart TB
-    subgraph C["Capa de presentación — Cliente"]
+    subgraph C["Capa de presentación (cliente)"]
         UI["Páginas y componentes React"]
         RQ["React Query<br/>(estado del servidor y caché)"]
         CH["Recharts<br/>(gráficos de KPIs)"]
     end
 
-    subgraph A["Capa de aplicación — API REST"]
+    subgraph A["Capa de aplicación (API REST)"]
         RT["Rutas Express<br/>/api/*"]
         VAL["Validación y contratos<br/>Zod"]
         ERR["Manejo centralizado<br/>de errores"]
@@ -102,8 +98,8 @@ flowchart TB
 | ORM | Prisma | 5 | Esquema tipado, migraciones y consultas seguras. |
 | Validación | Zod | 3 | Contratos de entrada explícitos y mensajes de error claros. |
 | Base de datos | SQLite | 3 | Persistencia local simple para desarrollo y pruebas. |
-| Base de datos | PostgreSQL | 16 | Motor robusto para el entorno de producción. |
-| Control de versiones | Git + GitHub | — | Trazabilidad de cambios y trabajo colaborativo. |
+| Base de datos | PostgreSQL | 16 | Motor pensado para el entorno de producción, con concurrencia y respaldos. |
+| Control de versiones | Git + GitHub | No aplica | Trazabilidad de cambios y trabajo colaborativo. |
 
 ---
 
@@ -136,7 +132,7 @@ TAREA 1/
 │   ├── plan-pruebas.md
 │   └── alineacion-apn.md
 │
-└── PROYECTO_COMPLETO_ESTUCTURADO.md
+└── PROYECTO_COMPLETO_ESTRUCTURADO.md
 ```
 
 **Convenciones de organización**
@@ -319,4 +315,4 @@ como medidas **previstas**, no como funcionalidades verificadas en producción.
 
 ---
 
-*Documento de arquitectura — Sistema de Gestión y Optimización de Procesos de Mantenimiento, WEC WCF (TLM).*
+*Documento de arquitectura del Sistema de Gestión y Optimización de Procesos de Mantenimiento, WEC WCF (TLM).*

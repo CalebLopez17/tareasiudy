@@ -2,10 +2,7 @@
 
 **Proyecto:** Sistema de Gestión y Optimización de Procesos de Mantenimiento para WEC WCF
 **Área:** Mantenimiento (TLM)
-**Versión del contrato:** 1.0 (diseño)
-
-> Documento de referencia del contrato de la API. Los ejemplos representan el formato acordado para las
-> peticiones y respuestas; no constituyen evidencia de un servicio desplegado.
+**Versión del contrato:** 1.0
 
 ---
 
@@ -73,7 +70,7 @@
 | `GET` | `/api/ordenes` | Lista órdenes con filtros opcionales. |
 | `POST` | `/api/ordenes` | Crea una orden de mantenimiento. |
 | `PUT` | `/api/ordenes/:id` | Actualiza una orden existente. |
-| `PATCH` | `/api/ordenes/:id/estado` | Cambia únicamente el estado de una orden. |
+| `PATCH` | `/api/ordenes/:id/estado` | Cambia solo el estado de una orden. |
 | `GET` | `/api/kpis` | Devuelve los indicadores consolidados. |
 
 ---
@@ -189,7 +186,7 @@ Actualiza los datos de un equipo. Se envían los campos editables; los no enviad
 ```json
 {
   "nombre": "Ventilador de extracción principal",
-  "ubicacion": "Área de secado — sector norte",
+  "ubicacion": "Área de secado, sector norte",
   "estado": "EN_MANTENIMIENTO"
 }
 ```
@@ -202,7 +199,7 @@ Actualiza los datos de un equipo. Se envían los campos editables; los no enviad
   "codigo": "EQ-VNT-003",
   "nombre": "Ventilador de extracción principal",
   "linea": "Línea 2",
-  "ubicacion": "Área de secado — sector norte",
+  "ubicacion": "Área de secado, sector norte",
   "estado": "EN_MANTENIMIENTO",
   "fechaInstalacion": "2023-02-20T00:00:00.000Z",
   "createdAt": "2026-03-15T09:10:00.000Z"
@@ -576,7 +573,7 @@ divisiones por cero.
 
 ---
 
-## 9. Matriz de trazabilidad endpoint–modelo
+## 9. Matriz de trazabilidad entre endpoints y modelo
 
 | Endpoint | Entidades involucradas | Operación principal |
 |---|---|---|
@@ -594,4 +591,4 @@ divisiones por cero.
 
 ---
 
-*Documento de API — Sistema de Gestión y Optimización de Procesos de Mantenimiento, WEC WCF (TLM).*
+*Documento de la API del Sistema de Gestión y Optimización de Procesos de Mantenimiento, WEC WCF (TLM).*

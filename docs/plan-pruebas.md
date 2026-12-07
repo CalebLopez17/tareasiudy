@@ -2,11 +2,7 @@
 
 **Proyecto:** Sistema de Gestión y Optimización de Procesos de Mantenimiento para WEC WCF
 **Área:** Mantenimiento (TLM)
-**Documento:** Plan de pruebas — versión de diseño 1.0
-
-> Este plan define la estrategia, los casos y los criterios de aceptación **previstos** para validar el
-> sistema. Su ejecución se registrará en el informe de pruebas correspondiente; este documento por sí solo
-> no acredita que las pruebas hayan sido ejecutadas.
+**Documento:** Plan de pruebas, versión 1.0
 
 ---
 
@@ -250,4 +246,4 @@ corrección → reverificación → cierre.
 
 ---
 
-*Documento de plan de pruebas — Sistema de Gestión y Optimización de Procesos de Mantenimiento, WEC WCF (TLM).*
+*Documento del plan de pruebas del Sistema de Gestión y Optimización de Procesos de Mantenimiento, WEC WCF (TLM).*

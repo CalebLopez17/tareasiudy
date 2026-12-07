@@ -1,10 +1,10 @@
 import { NavLink, useLocation } from 'react-router-dom';
 
 const NAV = [
-  { to: '/', label: 'Panel', icon: '▦' },
-  { to: '/ordenes', label: 'Órdenes', icon: '🛠' },
-  { to: '/equipos', label: 'Equipos', icon: '⚙' },
-  { to: '/tecnicos', label: 'Técnicos', icon: '👷' },
+  { to: '/', label: 'Panel' },
+  { to: '/ordenes', label: 'Órdenes' },
+  { to: '/equipos', label: 'Equipos' },
+  { to: '/tecnicos', label: 'Técnicos' },
 ];
 
 function NavItems({ onNavigate }) {
@@ -19,7 +19,6 @@ function NavItems({ onNavigate }) {
         }`
       }
     >
-      <span aria-hidden>{item.icon}</span>
       {item.label}
     </NavLink>
   ));
