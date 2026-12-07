@@ -126,8 +126,10 @@ TAREA 1/
 │   └── package.json
 │
 ├── docs/                          # Documentación técnica y académica
-│   ├── diagrama-gantt.html
-│   ├── diagrama-er.html
+│   ├── informe-final.pdf          # Informe para entregar
+│   ├── informe-final.docx         # Versión editable
+│   ├── diagrama-gantt.pdf
+│   ├── diagrama-er.pdf
 │   ├── arquitectura.md
 │   ├── api.md
 │   ├── plan-pruebas.md
