@@ -1,58 +1,38 @@
 # Lista de verificación para la entrega
 
-**Proyecto:** Simulador de Gestión de Mantenimiento para Reducir el Consumo Energético en WEC WCF
-**Fecha:** Diciembre de 2026
+**Alumno:** CALEB LOPEZ CASTRO, matrícula 2303010581
+**Fecha:** 07/12/2026
 
-## 1. Archivos que se entregan
+El proyecto se entrega en dos materias. Cada una tiene su propio informe, portada y archivo ZIP.
 
-| Archivo | Formato | Contenido |
+| Materia | Informe para subir | ZIP completo |
 |---|---|---|
-| `docs/informe-final.pdf` | PDF | Informe completo con portada, índice, capítulos 1 a 4 y anexo de evidencias. Es el archivo principal para subir a la plataforma. |
-| `docs/informe-final.docx` | Word | La misma información en formato editable. |
-| `docs/informe-final.html` | HTML | Versión web del informe. |
-| `docs/diagrama-gantt.pdf` y `.html` | PDF y HTML | Diagrama de Gantt del proyecto. |
-| `docs/diagrama-er.pdf` y `.html` | PDF y HTML | Diagrama entidad-relación. |
-| `docs/arquitectura.md` | Markdown | Descripción de la arquitectura del sistema. |
-| `docs/api.md` | Markdown | Documentación de la API. |
-| `docs/plan-pruebas.md` | Markdown | Plan de pruebas. |
-| `docs/alineacion-apn.md` | Markdown | Relación del proyecto con los problemas de atención nacional. |
-| `PROYECTO_COMPLETO_ESTRUCTURADO.md` | Markdown | Documento fuente de los capítulos 1 a 4. |
-| `server/` y `client/` | Código | Sistema funcional. |
-| `docs/img/` | Imágenes | Capturas utilizadas en el informe. |
+| Inteligencia Artificial I | `docs/entrega-ia/informe-ia.pdf` | `Entrega_IA_I.zip` |
+| Simulación | `docs/entrega-simulacion/informe-simulacion.pdf` | `Entrega_SIMULACION.zip` |
 
-## 2. Pasos para cerrar la entrega
+## 1. Contenido de cada entrega
 
-### Paso 1. Revisar los datos de la portada
+### Entrega de Inteligencia Artificial I
 
-Los datos ya están colocados en `docs/datos-personales.json`. Si necesitan algún ajuste, se edita ese archivo y se ejecuta:
+- **Informe:** `docs/entrega-ia/informe-ia.pdf` y `.docx`
+- **Documento fuente:** `PROYECTO_IA_I.md`
+- **Tema:** sistema de gestión y optimización de procesos de mantenimiento para WEC WCF.
+- **ZIP:** `Entrega_IA_I.zip` (código, informe, documentación técnica y diagramas).
 
-```bash
-npm run informe
-```
+### Entrega de Simulación
 
-Con eso se regeneran el PDF, el Word y los diagramas.
+- **Informe:** `docs/entrega-simulacion/informe-simulacion.pdf` y `.docx`
+- **Documento fuente:** `PROYECTO_SIMULACION.md`
+- **Tema:** simulador de estrategias de mantenimiento para reducir el consumo energético, alineado al problema de atención nacional de cambio climático y contaminación.
+- **ZIP:** `Entrega_SIMULACION.zip` (código, informe, documentación técnica, alineación con el APN y diagramas).
 
-### Paso 2. Revisar el contenido
+## 2. Antes de subir
 
-Antes de entregar conviene leer el informe y verificar que:
-
-- El nombre del proyecto coincide con el que solicitó el docente.
-- La retrospectiva del capítulo 4.4 refleja la experiencia real.
-- El formato cumple con lo que pide la materia (PDF, Word o ambos).
-
-### Paso 3. Subir el repositorio a GitHub
-
-El repositorio ya está creado en https://github.com/CalebLopez17/tareasiudy. Para actualizarlo después de cualquier cambio:
-
-```bash
-git add -A
-git commit -m "Descripción del cambio"
-git push
-```
-
-### Paso 4. Entregar en la plataforma de la universidad
-
-Subir el archivo `docs/informe-final.pdf` y, si se solicita, la dirección del repositorio y los archivos editables.
+1. Abrir el PDF de cada materia y verificar que la portada tenga la materia correcta:
+   - IA I: **INTELIGENCIA ARTIFICIAL I**
+   - Simulación: **SIMULACIÓN**
+2. Revisar que el nombre y la matrícula coincidan.
+3. Confirmar el formato que pide cada docente (PDF, Word o ambos).
 
 ## 3. Cómo ejecutar el sistema
 
@@ -61,25 +41,26 @@ npm run setup   # solo la primera vez
 npm run dev     # abre http://localhost:5173
 ```
 
-## 4. Datos y credenciales
+La pantalla **Simulador** solo se utiliza en la entrega de Simulación. En la de IA I se usan el tablero, las órdenes, los equipos y los técnicos.
 
-- No se utilizan credenciales reales.
-- La base de datos contiene datos ficticios para demostración.
-- El repositorio no incluye contraseñas ni información confidencial de la empresa.
+## 4. Cómo regenerar los informes
+
+Los datos de cada portada están en `docs/datos-ia.json` y `docs/datos-simulacion.json`. Después de editarlos:
+
+```bash
+npm run informe
+```
+
+Se generan los cuatro archivos (PDF y DOCX de cada materia).
 
 ## 5. Estado del proyecto
 
-- [x] Análisis del proceso y definición de requisitos.
-- [x] Diseño de la base de datos y de la arquitectura.
-- [x] Desarrollo del backend con API y cálculo de indicadores.
-- [x] Desarrollo del frontend con cinco pantallas.
-- [x] Módulo de simulación de escenarios reactivo y preventivo.
-- [x] Estimación de ahorro energético y emisiones de CO₂.
-- [x] Carga de datos de ejemplo.
-- [x] Pruebas funcionales y corrección de errores.
-- [x] Documento académico completo.
-- [x] Informe en PDF, Word y HTML.
+- [x] Backend con API, base de datos e indicadores.
+- [x] Frontend con cinco pantallas.
+- [x] Módulo de simulación de escenarios.
+- [x] Informe de Inteligencia Artificial I.
+- [x] Informe de Simulación.
 - [x] Diagramas de Gantt y entidad-relación.
 - [x] Repositorio en GitHub.
-- [ ] Revisión final del contenido.
-- [ ] Entrega en la plataforma de la universidad.
+- [ ] Subir el informe de IA I a la plataforma.
+- [ ] Subir el informe de Simulación a la plataforma.

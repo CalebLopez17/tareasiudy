@@ -2,7 +2,14 @@
 
 Aplicación web para la gestión de órdenes de mantenimiento del área TLM de WEC WCF. Permite registrar órdenes de trabajo, asignar técnicos, dar seguimiento al estado, administrar equipos y consultar indicadores como MTTR, MTBF, porcentaje de mantenimiento preventivo y costo acumulado. Incluye un simulador que compara la operación reactiva contra un programa preventivo y estima el ahorro de energía, las emisiones de CO₂ y el costo anual de cada escenario.
 
-El proyecto se vincula con el problema de atención nacional de cambio climático y contaminación: el simulador cuantifica la energía que se pierde cuando los equipos no reciben mantenimiento oportuno. La documentación académica (capítulos 1 a 4) está en `PROYECTO_COMPLETO_ESTRUCTURADO.md` y la versión para entregar en `docs/informe-final.pdf`.
+El proyecto se entrega en dos versiones académicas, con la misma base de código:
+
+| Entrega | Materia | Documento | Informe |
+|---|---|---|---|
+| 1 | Inteligencia Artificial I | `PROYECTO_IA_I.md` | `docs/entrega-ia/informe-ia.pdf` |
+| 2 | Simulación | `PROYECTO_SIMULACION.md` | `docs/entrega-simulacion/informe-simulacion.pdf` |
+
+La segunda versión incorpora el simulador de escenarios y la alineación con el problema de atención nacional de cambio climático y contaminación.
 
 ## Tecnologías
 
@@ -55,16 +62,17 @@ npm run dev
 
 Para compilar la versión de producción de la interfaz: `npm run build` (genera `client/dist`).
 
-### Regenerar el informe
+### Regenerar los informes
 
-1. Los datos de la portada se editan en `docs/datos-personales.json`.
-2. Se ejecuta `npm run informe`, que genera `docs/informe-final.docx`, `.html` y `.pdf`, además de los PDF de los diagramas.
+1. Los datos de cada portada están en `docs/datos-ia.json` y `docs/datos-simulacion.json`.
+2. Se ejecuta `npm run informe`, que genera los PDF y DOCX en `docs/entrega-ia/` y `docs/entrega-simulacion/`.
 
 ## Estructura del proyecto
 
 ```
 .
-├── PROYECTO_COMPLETO_ESTRUCTURADO.md   # Documento académico
+├── PROYECTO_IA_I.md                     # Documento académico para IA I
+├── PROYECTO_SIMULACION.md               # Documento académico para Simulación
 ├── README.md
 ├── package.json                        # Scripts generales
 ├── server/

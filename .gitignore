@@ -5,9 +5,6 @@ node_modules/
 client/dist/
 dist/
 
-# Archivos intermedios del informe (se regeneran con npm run informe)
-docs/informe-final.html
-
 # Base de datos local
 *.db
 *.db-journal

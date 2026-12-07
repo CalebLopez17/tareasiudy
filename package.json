@@ -11,7 +11,7 @@
     "dev": "concurrently -n SERVER,CLIENT -c blue,green \"npm --prefix server run dev\" \"npm --prefix client run dev\"",
     "build": "npm --prefix client run build",
     "start": "npm --prefix server run start",
-    "informe": "node docs/generar.mjs"
+    "informe": "node docs/generar-entregas.mjs"
   },
   "devDependencies": {
     "concurrently": "^9.1.0",
