@@ -61,6 +61,11 @@ npm run dev      # UI en :5173
 
 Para compilar el frontend de producción: `npm run build` (genera `client/dist`).
 
+### Regenerar el informe (PDF / Word / HTML)
+
+1. Edita tus datos en `docs/datos-personales.json`.
+2. Ejecuta `npm run informe` (regenera `docs/informe-final.docx`, `.html`, `.pdf` y los PDF de los diagramas).
+
 ---
 
 ## Estructura del proyecto
