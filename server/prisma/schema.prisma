@@ -1,0 +1,74 @@
+// Esquema de datos - Sistema de Mantenimiento WEC WCF
+// Proveedor SQLite para desarrollo. Para produccion, cambiar a:
+//   provider = "postgresql"
+//   DATABASE_URL="postgresql://usuario:clave@host:5432/wecwcf"
+// Nota: SQLite no soporta enums en Prisma, por eso los estados son String
+// y se validan con Zod en la capa de aplicacion.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Tecnico {
+  id           String               @id @default(cuid())
+  nombre       String
+  especialidad String
+  activo       Boolean              @default(true)
+  createdAt    DateTime             @default(now())
+  ordenes      OrdenMantenimiento[]
+}
+
+model Equipo {
+  id               String               @id @default(cuid())
+  codigo           String               @unique
+  nombre           String
+  linea            String
+  ubicacion        String
+  estado           String               @default("OPERATIVO")
+  fechaInstalacion DateTime?
+  createdAt        DateTime             @default(now())
+  ordenes          OrdenMantenimiento[]
+}
+
+model OrdenMantenimiento {
+  id             String          @id @default(cuid())
+  folio          String          @unique
+  equipoId       String
+  equipo         Equipo          @relation(fields: [equipoId], references: [id])
+  tecnicoId      String?
+  tecnico        Tecnico?        @relation(fields: [tecnicoId], references: [id])
+  tipo           String
+  prioridad      String          @default("MEDIA")
+  estado         String          @default("ABIERTA")
+  descripcion    String
+  fechaSolicitud DateTime        @default(now())
+  fechaInicio    DateTime?
+  fechaCierre    DateTime?
+  costo          Float           @default(0)
+  horasTrabajo   Float           @default(0)
+  piezas         OrdenPieza[]
+  createdAt      DateTime        @default(now())
+}
+
+model Pieza {
+  id      String       @id @default(cuid())
+  codigo  String       @unique
+  nombre  String
+  stock   Int          @default(0)
+  costo   Float        @default(0)
+  ordenes OrdenPieza[]
+}
+
+model OrdenPieza {
+  id        String             @id @default(cuid())
+  ordenId   String
+  orden     OrdenMantenimiento @relation(fields: [ordenId], references: [id], onDelete: Cascade)
+  piezaId   String
+  pieza     Pieza              @relation(fields: [piezaId], references: [id])
+  cantidad  Int                @default(1)
+}

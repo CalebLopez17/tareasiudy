@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Diagrama de Gantt — Sistema de Gestión de Mantenimiento WEC WCF</title>
+<style>
+  :root {
+    --label: 260px;
+    --ink: #0f172a;
+    --muted: #64748b;
+    --line: #e2e8f0;
+    --soft: #f8fafc;
+    --card: #ffffff;
+    --accent: #0f4c81;
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: #eef2f7;
+    color: var(--ink);
+    font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body { padding: 40px 24px 64px; }
+
+  .page {
+    max-width: 1240px;
+    margin: 0 auto;
+  }
+
+  /* ---------- Encabezado ---------- */
+  .hero {
+    background: linear-gradient(120deg, #0b3557 0%, #0f4c81 55%, #14618f 100%);
+    color: #fff;
+    border-radius: 18px 18px 0 0;
+    padding: 30px 34px 26px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::after {
+    content: "";
+    position: absolute;
+    right: -70px;
+    top: -90px;
+    width: 280px;
+    height: 280px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.07);
+  }
+
+  .hero .eyebrow {
+    font-size: 11.5px;
+    letter-spacing: 2.2px;
+    text-transform: uppercase;
+    color: #a9cbe4;
+    font-weight: 600;
+    margin-bottom: 10px;
+  }
+
+  .hero h1 {
+    margin: 0 0 8px;
+    font-size: 29px;
+    line-height: 1.2;
+    font-weight: 700;
+  }
+
+  .hero p {
+    margin: 0;
+    color: #d7e7f3;
+    font-size: 14px;
+    max-width: 760px;
+    line-height: 1.55;
+  }
+
+  .hero .badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 18px;
+  }
+
+  .badge {
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 999px;
+    padding: 5px 12px;
+    font-size: 12px;
+    color: #eaf4fb;
+  }
+
+  /* ---------- Tarjeta principal ---------- */
+  .card {
+    background: var(--card);
+    border-radius: 0 0 18px 18px;
+    box-shadow: 0 18px 40px rgba(15, 35, 60, 0.12);
+    overflow: hidden;
+  }
+
+  /* ---------- Resumen ---------- */
+  .summary {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .summary .item {
+    padding: 18px 24px;
+    border-right: 1px solid var(--line);
+  }
+
+  .summary .item:last-child { border-right: none; }
+
+  .summary .value {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--accent);
+    line-height: 1.1;
+  }
+
+  .summary .caption {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 4px;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+  }
+
+  /* ---------- Gantt ---------- */
+  .gantt-wrap {
+    padding: 26px 28px 8px;
+    overflow-x: auto;
+  }
+
+  .gantt {
+    min-width: 960px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    overflow: hidden;
+    background: #fff;
+  }
+
+  .head, .weeks-row, .phase-row {
+    display: grid;
+    grid-template-columns: var(--label) 1fr;
+  }
+
+  .head {
+    border-bottom: 1px solid var(--line);
+    background: var(--soft);
+  }
+
+  .corner {
+    display: flex;
+    align-items: center;
+    padding: 0 16px;
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    color: var(--muted);
+    border-right: 1px solid var(--line);
+  }
+
+  .months { display: grid; grid-template-columns: repeat(6, 1fr); }
+
+  .month {
+    padding: 10px 6px 9px;
+    text-align: center;
+    border-right: 1px solid var(--line);
+  }
+
+  .month:last-child { border-right: none; }
+
+  .month .m-name {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #1e3a5f;
+    letter-spacing: 0.3px;
+  }
+
+  .month .m-range {
+    font-size: 10.5px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+
+  .weeks-row {
+    border-bottom: 1px solid var(--line);
+    background: #fbfcfe;
+  }
+
+  .weeks-row .spacer { border-right: 1px solid var(--line); }
+
+  .weeks { display: grid; grid-template-columns: repeat(24, 1fr); }
+
+  .week {
+    text-align: center;
+    font-size: 9.5px;
+    color: #94a3b8;
+    padding: 5px 0;
+    border-right: 1px solid #f1f5f9;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .week:nth-child(4n) { border-right: 1px solid #e2e8f0; }
+  .week:last-child { border-right: none; }
+
+  /* Filas */
+  .phase-row {
+    border-bottom: 1px solid #f1f5f9;
+  }
+
+  .phase-row:last-child { border-bottom: none; }
+
+  .label {
+    padding: 14px 14px 14px 16px;
+    border-right: 1px solid var(--line);
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    background: #fff;
+  }
+
+  .phase-row:nth-child(odd) .label { background: #fcfdff; }
+
+  .num {
+    flex: 0 0 auto;
+    width: 26px;
+    height: 26px;
+    border-radius: 8px;
+    display: grid;
+    place-items: center;
+    font-size: 12px;
+    font-weight: 700;
+    color: #fff;
+  }
+
+  .label .txt { min-width: 0; }
+
+  .label .name {
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.25;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .label .meta {
+    font-size: 10.5px;
+    color: var(--muted);
+    margin-top: 3px;
+  }
+
+  .track {
+    position: relative;
+    height: 58px;
+    overflow: hidden;
+  }
+
+  .bg {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+  }
+
+  .bg i { border-right: 1px solid #eef2f7; }
+  .bg i:nth-child(odd) { background: #fafcff; }
+  .bg i:last-child { border-right: none; }
+
+  .gridlines {
+    position: absolute;
+    inset: 0;
+    background-image: repeating-linear-gradient(
+      to right,
+      transparent 0,
+      transparent calc(4.1666667% - 1px),
+      #f1f5f9 calc(4.1666667% - 1px),
+      #f1f5f9 4.1666667%
+    );
+    pointer-events: none;
+  }
+
+  .bar {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    height: 26px;
+    border-radius: 7px;
+    background: linear-gradient(135deg, var(--c) 0%, var(--c) 60%, color-mix(in srgb, var(--c) 82%, #000) 100%);
+    box-shadow: 0 4px 10px color-mix(in srgb, var(--c) 30%, transparent);
+    display: flex;
+    align-items: center;
+    padding: 0 9px;
+    min-width: 34px;
+    z-index: 2;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  .bar:hover {
+    transform: translateY(-50%) translateY(-1px);
+    box-shadow: 0 7px 16px color-mix(in srgb, var(--c) 42%, transparent);
+  }
+
+  .bar .bar-text {
+    color: #fff;
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 0.2px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .bar .stripes {
+    position: absolute;
+    inset: 0;
+    border-radius: 7px;
+    background-image: repeating-linear-gradient(
+      -45deg,
+      rgba(255, 255, 255, 0.10) 0,
+      rgba(255, 255, 255, 0.10) 5px,
+      transparent 5px,
+      transparent 11px
+    );
+    pointer-events: none;
+  }
+
+  .milestone {
+    position: absolute;
+    top: 50%;
+    width: 13px;
+    height: 13px;
+    background: #fff;
+    border: 2.5px solid #0f4c81;
+    transform: translate(-50%, -50%) rotate(45deg);
+    border-radius: 2px;
+    z-index: 3;
+    box-shadow: 0 0 0 3px rgba(15, 76, 129, 0.10);
+  }
+
+  .milestone span {
+    position: absolute;
+    left: 50%;
+    top: 15px;
+    transform: rotate(-45deg) translateX(-50%);
+    white-space: nowrap;
+    font-size: 9px;
+    color: #0f4c81;
+    background: #fff;
+    padding: 1px 3px;
+    border-radius: 3px;
+    font-weight: 600;
+  }
+
+  .milestone.end span {
+    left: auto;
+    right: 2px;
+    transform: rotate(-45deg);
+  }
+
+  /* ---------- Leyenda ---------- */
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 22px;
+    padding: 18px 30px 24px;
+    border-top: 1px solid var(--line);
+    background: var(--soft);
+  }
+
+  .legend .title {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-right: 4px;
+  }
+
+  .legend .entry {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    color: #334155;
+  }
+
+  .swatch {
+    width: 30px;
+    height: 13px;
+    border-radius: 4px;
+    background: linear-gradient(135deg, #0f4c81, #14618f);
+  }
+
+  .swatch.milestone-swatch {
+    width: 12px;
+    height: 12px;
+    background: #fff;
+    border: 2.5px solid #0f4c81;
+    border-radius: 2px;
+    transform: rotate(45deg);
+  }
+
+  .swatch.week-swatch {
+    width: 16px;
+    height: 14px;
+    border: 1px solid #e2e8f0;
+    background: #fff;
+  }
+
+  .swatch.overlap-swatch {
+    background: linear-gradient(135deg, #7c3aed 0%, #7c3aed 48%, #ea580c 52%, #ea580c 100%);
+  }
+
+  /* ---------- Tabla resumen ---------- */
+  .table-block {
+    padding: 8px 28px 30px;
+  }
+
+  .table-block h2 {
+    font-size: 16px;
+    margin: 18px 0 12px;
+    color: #1e3a5f;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12.5px;
+  }
+
+  thead th {
+    text-align: left;
+    background: #f1f5f9;
+    color: #334155;
+    font-size: 11px;
+    letter-spacing: 0.7px;
+    text-transform: uppercase;
+    padding: 9px 12px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  tbody td {
+    padding: 10px 12px;
+    border-bottom: 1px solid #f1f5f9;
+    color: #334155;
+    vertical-align: top;
+  }
+
+  tbody tr:last-child td { border-bottom: none; }
+  tbody tr:nth-child(even) { background: #fbfcfe; }
+
+  .pill {
+    display: inline-block;
+    min-width: 38px;
+    text-align: center;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: #e8f0f7;
+    color: #0f4c81;
+  }
+
+  .footer-note {
+    padding: 0 30px 26px;
+    font-size: 11px;
+    color: #94a3b8;
+    line-height: 1.6;
+  }
+
+  @media (max-width: 760px) {
+    body { padding: 18px 10px 40px; }
+    .hero { padding: 24px 20px; }
+    .hero h1 { font-size: 22px; }
+    .summary { grid-template-columns: repeat(2, 1fr); }
+    .summary .item:nth-child(2) { border-right: none; }
+    .summary .item:nth-child(1),
+    .summary .item:nth-child(2) { border-bottom: 1px solid var(--line); }
+    .gantt-wrap { padding: 18px 14px 4px; }
+    .legend { padding: 16px 18px; gap: 14px; }
+    .table-block { padding: 8px 16px 22px; }
+  }
+
+  @media print {
+    body { background: #fff; padding: 0; }
+    .card { box-shadow: none; }
+    .bar { box-shadow: none; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header class="hero">
+    <div class="eyebrow">Planificación del proyecto · Área de Mantenimiento (TLM)</div>
+    <h1>Diagrama de Gantt — Sistema de Gestión y Optimización de Procesos de Mantenimiento</h1>
+    <p>
+      Cronograma de referencia para el desarrollo del sistema full-stack de WEC WCF, estructurado en
+      seis fases a lo largo de seis meses. Las barras representan la duración planificada de cada fase
+      y el porcentaje indica su participación estimada en el esfuerzo total del proyecto.
+    </p>
+    <div class="badges">
+      <span class="badge">6 fases</span>
+      <span class="badge">24 semanas</span>
+      <span class="badge">6 meses</span>
+      <span class="badge">Esfuerzo asignado: 100 %</span>
+    </div>
+  </header>
+
+  <main class="card">
+
+    <section class="summary">
+      <div class="item">
+        <div class="value">6</div>
+        <div class="caption">Fases del proyecto</div>
+      </div>
+      <div class="item">
+        <div class="value">24</div>
+        <div class="caption">Semanas planificadas</div>
+      </div>
+      <div class="item">
+        <div class="value">5</div>
+        <div class="caption">Hitos de control</div>
+      </div>
+      <div class="item">
+        <div class="value">100 %</div>
+        <div class="caption">Esfuerzo distribuido</div>
+      </div>
+    </section>
+
+    <div class="gantt-wrap">
+      <div class="gantt" id="gantt">
+        <div class="head">
+          <div class="corner">Fase / Actividad</div>
+          <div class="months" id="months"></div>
+        </div>
+        <div class="weeks-row">
+          <div class="spacer"></div>
+          <div class="weeks" id="weeks"></div>
+        </div>
+        <div id="rows"></div>
+      </div>
+    </div>
+
+    <section class="legend">
+      <span class="title">Leyenda</span>
+      <span class="entry"><span class="swatch"></span> Barra de fase (duración planificada)</span>
+      <span class="entry"><span class="swatch milestone-swatch"></span> Hito de control</span>
+      <span class="entry"><span class="swatch week-swatch"></span> Semana / mes</span>
+      <span class="entry"><span class="swatch overlap-swatch"></span> Solapamiento entre fases</span>
+      <span class="entry">% = peso estimado en el esfuerzo total</span>
+    </section>
+
+    <section class="table-block">
+      <h2>Detalle de fases y entregables</h2>
+      <table>
+        <thead>
+          <tr>
+            <th style="width:62px;">Fase</th>
+            <th>Actividad principal</th>
+            <th style="width:110px;">Periodo</th>
+            <th style="width:95px;">Duración</th>
+            <th style="width:85px;">Esfuerzo</th>
+            <th>Hito de control</th>
+          </tr>
+        </thead>
+        <tbody id="detail"></tbody>
+      </table>
+    </section>
+
+    <p class="footer-note">
+      Nota metodológica: los porcentajes corresponden a la distribución estimada del esfuerzo (peso relativo de cada fase)
+      y no a un estado de avance real de ejecución. El cronograma es una línea base sujeta a revisión durante las
+      reuniones de seguimiento. Documento académico de planificación — WEC WCF, área de Mantenimiento (TLM).
+    </p>
+
+  </main>
+</div>
+
+<script>
+  const MONTHS = [
+    { name: "Mes 1", range: "Semanas 1 – 4" },
+    { name: "Mes 2", range: "Semanas 5 – 8" },
+    { name: "Mes 3", range: "Semanas 9 – 12" },
+    { name: "Mes 4", range: "Semanas 13 – 16" },
+    { name: "Mes 5", range: "Semanas 17 – 20" },
+    { name: "Mes 6", range: "Semanas 21 – 24" }
+  ];
+
+  const PHASES = [
+    {
+      n: 1,
+      name: "Análisis de requerimientos",
+      short: "Análisis",
+      start: 1, span: 4,
+      weight: 10,
+      color: "#1d4ed8",
+      milestone: 4,
+      milestoneLabel: "Requisitos validados",
+      period: "Mes 1",
+      duration: "4 semanas",
+      deliverable: "Levantamiento de procesos, requisitos funcionales y definición de KPIs."
+    },
+    {
+      n: 2,
+      name: "Diseño de arquitectura y UX",
+      short: "Diseño",
+      start: 5, span: 4,
+      weight: 12,
+      color: "#0891b2",
+      milestone: 8,
+      milestoneLabel: "Diseño aprobado",
+      period: "Mes 2",
+      duration: "4 semanas",
+      deliverable: "Modelo de datos, arquitectura de capas y prototipos de interfaz."
+    },
+    {
+      n: 3,
+      name: "Desarrollo del backend y API",
+      short: "Backend",
+      start: 9, span: 8,
+      weight: 30,
+      color: "#7c3aed",
+      milestone: 16,
+      milestoneLabel: "API y base de datos listas",
+      period: "Meses 3 – 4",
+      duration: "8 semanas",
+      deliverable: "Modelo Prisma, endpoints REST, validaciones Zod y cálculo de KPIs."
+    },
+    {
+      n: 4,
+      name: "Desarrollo del frontend",
+      short: "Frontend",
+      start: 13, span: 8,
+      weight: 26,
+      color: "#ea580c",
+      milestone: null,
+      milestoneLabel: "",
+      period: "Meses 4 – 5",
+      duration: "8 semanas",
+      deliverable: "Interfaz React, formularios, tablero de indicadores y gráficos."
+    },
+    {
+      n: 5,
+      name: "Pruebas y validación",
+      short: "Pruebas",
+      start: 17, span: 4,
+      weight: 12,
+      color: "#dc2626",
+      milestone: 20,
+      milestoneLabel: "Pruebas superadas",
+      period: "Mes 5",
+      duration: "4 semanas",
+      deliverable: "Pruebas unitarias, de integración, E2E y validación con usuarios."
+    },
+    {
+      n: 6,
+      name: "Entrega y documentación",
+      short: "Entrega",
+      start: 21, span: 4,
+      weight: 10,
+      color: "#334155",
+      milestone: 24,
+      milestoneLabel: "Entrega final",
+      period: "Mes 6",
+      duration: "4 semanas",
+      deliverable: "Despliegue, manuales, informe final y capacitación al personal."
+    }
+  ];
+
+  const pct = (weeks) => (weeks / 24) * 100;
+
+  // Encabezado de meses
+  document.getElementById("months").innerHTML = MONTHS.map(m => `
+    <div class="month">
+      <div class="m-name">${m.name}</div>
+      <div class="m-range">${m.range}</div>
+    </div>
+  `).join("");
+
+  // Escala semanal
+  document.getElementById("weeks").innerHTML = Array.from({ length: 24 }, (_, i) => `
+    <div class="week" title="Semana ${i + 1}">S${i + 1}</div>
+  `).join("");
+
+  // Filas del Gantt
+  document.getElementById("rows").innerHTML = PHASES.map(p => {
+    const left = pct(p.start - 1);
+    const width = pct(p.span);
+    const showInnerLabel = p.span >= 4;
+
+    const milestone = p.milestone
+      ? `<div class="milestone${pct(p.milestone) > 90 ? " end" : ""}" style="left:${pct(p.milestone)}%"><span>${p.milestoneLabel}</span></div>`
+      : "";
+
+    return `
+      <div class="phase-row">
+        <div class="label">
+          <div class="num" style="background:${p.color}">${p.n}</div>
+          <div class="txt">
+            <div class="name" title="${p.name}">${p.name}</div>
+            <div class="meta">${p.period} · ${p.weight} % del esfuerzo</div>
+          </div>
+        </div>
+        <div class="track" title="${p.name}: ${p.period} (${p.weight} % del esfuerzo)">
+          <div class="bg"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="gridlines"></div>
+          <div class="bar" style="left:${left}%;width:${width}%;--c:${p.color}">
+            <span class="stripes"></span>
+            ${showInnerLabel ? `<span class="bar-text">${p.short} · ${p.weight} %</span>` : ""}
+          </div>
+          ${milestone}
+        </div>
+      </div>
+    `;
+  }).join("");
+
+  // Tabla detallada
+  document.getElementById("detail").innerHTML = PHASES.map(p => `
+    <tr>
+      <td><span class="pill" style="background:${p.color}1a;color:${p.color}">F${p.n}</span></td>
+      <td>
+        <strong>${p.name}</strong><br />
+        <span style="color:#64748b;font-size:11.5px;">${p.deliverable}</span>
+      </td>
+      <td>${p.period}</td>
+      <td>${p.duration}</td>
+      <td>${p.weight} %</td>
+      <td>${p.milestone ? p.milestoneLabel : "—"}</td>
+    </tr>
+  `).join("");
+</script>
+</body>
+</html>

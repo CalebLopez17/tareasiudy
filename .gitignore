@@ -1,0 +1,20 @@
+# Dependencias
+node_modules/
+
+# Build
+client/dist/
+dist/
+
+# Base de datos local
+*.db
+*.db-journal
+server/prisma/dev.db
+
+# Variables de entorno
+.env
+!.env.example
+
+# Sistema
+.DS_Store
+Thumbs.db
+*.log
