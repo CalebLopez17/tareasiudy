@@ -7,6 +7,8 @@ const api = axios.create({
 
 export const getKpis = () => api.get('/kpis').then((r) => r.data);
 
+export const simularMantenimiento = (data) => api.post('/simulacion', data).then((r) => r.data);
+
 export const getEquipos = () => api.get('/equipos').then((r) => r.data);
 export const crearEquipo = (data) => api.post('/equipos', data).then((r) => r.data);
 

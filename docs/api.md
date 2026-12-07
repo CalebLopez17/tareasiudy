@@ -72,6 +72,7 @@
 | `PUT` | `/api/ordenes/:id` | Actualiza una orden existente. |
 | `PATCH` | `/api/ordenes/:id/estado` | Cambia solo el estado de una orden. |
 | `GET` | `/api/kpis` | Devuelve los indicadores consolidados. |
+| `POST` | `/api/simulacion` | Compara los escenarios reactivo y preventivo. |
 
 ---
 
@@ -573,7 +574,91 @@ divisiones por cero.
 
 ---
 
-## 9. Matriz de trazabilidad entre endpoints y modelo
+## 9. Simulación de escenarios
+
+### `POST /api/simulacion`
+
+Compara la operación reactiva contra un programa preventivo. Todos los parámetros son opcionales y tienen valores por defecto; si se omite el cuerpo, el servidor calcula el escenario base.
+
+**Cuerpo de la petición**
+
+| Campo | Tipo | Valor por defecto | Descripción |
+|---|---|---|---|
+| `equipos` | entero | `10` | Equipos del parque. |
+| `horasOperacionAnio` | número | `4000` | Horas de operación al año. |
+| `potenciaPromedioKw` | número | `15` | Potencia promedio por equipo. |
+| `tarifaKwh` | número | `2.8` | Costo de la electricidad. |
+| `factorCo2` | número | `0.431` | kg CO₂ por kWh. |
+| `fallasBaseAnio` | número | `60` | Fallas actuales al año. |
+| `costoFallo` | número | `18000` | Costo promedio por falla. |
+| `horasParadaFalla` | número | `8` | Horas de parada por falla. |
+| `costoPreventivo` | número | `3500` | Costo por intervención preventiva. |
+| `preventivosBaseAnio` | entero | `24` | Preventivos actuales. |
+| `porcentajePreventivo` | número | `60` | Meta de mantenimiento planificado (0 a 95). |
+| `ahorroEnergeticoPct` | número | `7` | Ahorro de energía esperado (0 a 50). |
+| `reduccionFallasPct` | número | `30` | Reducción de fallas esperada (0 a 90). |
+
+```json
+{
+  "equipos": 10,
+  "horasOperacionAnio": 4000,
+  "potenciaPromedioKw": 15,
+  "tarifaKwh": 2.8,
+  "porcentajePreventivo": 60,
+  "ahorroEnergeticoPct": 7,
+  "reduccionFallasPct": 30
+}
+```
+
+**Respuesta `200 OK`**
+
+```json
+{
+  "reactiva": {
+    "consumoKwh": 600000,
+    "costoEnergia": 1680000,
+    "fallas": 60,
+    "costoFallas": 1080000,
+    "preventivos": 24,
+    "costoPreventivo": 84000,
+    "costoTotal": 2844000,
+    "emisionesTon": 258.6,
+    "horasParada": 480
+  },
+  "preventiva": {
+    "consumoKwh": 558000,
+    "costoEnergia": 1562400,
+    "fallas": 42,
+    "costoFallas": 756000,
+    "preventivos": 63,
+    "costoPreventivo": 220500,
+    "costoTotal": 2538900,
+    "emisionesTon": 240.5,
+    "horasParada": 336
+  },
+  "diferencia": {
+    "ahorroAnual": 305100,
+    "ahorroEnergeticoKwh": 42000,
+    "reduccionEmisionesTon": 18.1,
+    "reduccionEmisionesPct": 7,
+    "reduccionFallasPct": 30,
+    "horasParadaEvitadas": 144,
+    "roi": 138.4
+  }
+}
+```
+
+**Errores posibles**
+
+| Código | Caso |
+|---|---|
+| `400` | Parámetro fuera de rango o con tipo incorrecto. |
+
+**Nota sobre el modelo.** Las fórmulas son deterministas y no incluyen aleatoriedad. El resultado sirve para comparar alternativas bajo los mismos supuestos, no para pronosticar la operación real.
+
+---
+
+## 10. Matriz de trazabilidad entre endpoints y modelo
 
 | Endpoint | Entidades involucradas | Operación principal |
 |---|---|---|
@@ -588,6 +673,7 @@ divisiones por cero.
 | `PUT /api/ordenes/:id` | `OrdenMantenimiento`, `OrdenPieza` | Actualización |
 | `PATCH /api/ordenes/:id/estado` | `OrdenMantenimiento` | Actualización de estado |
 | `GET /api/kpis` | `OrdenMantenimiento` | Agregación y cálculo |
+| `POST /api/simulacion` | Ninguna (cálculo en memoria) | Comparación de escenarios |
 
 ---
 

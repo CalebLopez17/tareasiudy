@@ -1,6 +1,6 @@
 # Lista de verificación para la entrega
 
-**Proyecto:** Sistema de Gestión y Optimización de Procesos de Mantenimiento para WEC WCF
+**Proyecto:** Simulador de Gestión de Mantenimiento para Reducir el Consumo Energético en WEC WCF
 **Fecha:** Diciembre de 2026
 
 ## 1. Archivos que se entregan
@@ -72,7 +72,9 @@ npm run dev     # abre http://localhost:5173
 - [x] Análisis del proceso y definición de requisitos.
 - [x] Diseño de la base de datos y de la arquitectura.
 - [x] Desarrollo del backend con API y cálculo de indicadores.
-- [x] Desarrollo del frontend con cuatro pantallas.
+- [x] Desarrollo del frontend con cinco pantallas.
+- [x] Módulo de simulación de escenarios reactivo y preventivo.
+- [x] Estimación de ahorro energético y emisiones de CO₂.
 - [x] Carga de datos de ejemplo.
 - [x] Pruebas funcionales y corrección de errores.
 - [x] Documento académico completo.

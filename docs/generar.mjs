@@ -63,8 +63,18 @@ if (edge) {
     ], { stdio: 'ignore', cwd: root });
   };
   imprimir('docs/informe-final.html', 'docs/informe-final.pdf');
-  imprimir('docs/diagrama-gantt.html', 'docs/diagrama-gantt.pdf');
-  imprimir('docs/diagrama-er.html', 'docs/diagrama-er.pdf', ['--virtual-time-budget=10000']);
+  // Los diagramas se regeneran solo si existe su HTML fuente; el entregable
+  // final conserva unicamente los PDF.
+  if (existe('docs/diagrama-gantt.html')) {
+    imprimir('docs/diagrama-gantt.html', 'docs/diagrama-gantt.pdf');
+  } else {
+    console.warn('Se omite diagrama-gantt.pdf: falta docs/diagrama-gantt.html.');
+  }
+  if (existe('docs/diagrama-er.html')) {
+    imprimir('docs/diagrama-er.html', 'docs/diagrama-er.pdf', ['--virtual-time-budget=10000']);
+  } else {
+    console.warn('Se omite diagrama-er.pdf: falta docs/diagrama-er.html.');
+  }
   console.log('PDFs generados con Edge/Chrome.');
 } else {
   console.warn('No se encontro Edge/Chrome. Se generaron DOCX y HTML; exporta el PDF manualmente.');

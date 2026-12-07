@@ -7,6 +7,7 @@ import tecnicosRouter from './routes/tecnicos.js';
 import piezasRouter from './routes/piezas.js';
 import ordenesRouter from './routes/ordenes.js';
 import kpisRouter from './routes/kpis.js';
+import simulacionRouter from './routes/simulacion.js';
 
 dotenv.config();
 
@@ -26,6 +27,7 @@ app.use('/api/tecnicos', tecnicosRouter);
 app.use('/api/piezas', piezasRouter);
 app.use('/api/ordenes', ordenesRouter);
 app.use('/api/kpis', kpisRouter);
+app.use('/api/simulacion', simulacionRouter);
 
 // 404
 app.use((_req, res) => {

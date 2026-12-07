@@ -5,6 +5,7 @@ const NAV = [
   { to: '/ordenes', label: 'Órdenes' },
   { to: '/equipos', label: 'Equipos' },
   { to: '/tecnicos', label: 'Técnicos' },
+  { to: '/simulacion', label: 'Simulador' },
 ];
 
 function NavItems({ onNavigate }) {

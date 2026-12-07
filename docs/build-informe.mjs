@@ -33,7 +33,7 @@ const lineaFecha = [institucion, `Materia: ${datos.materia}`, `Docente: ${datos.
   .join(' · ');
 
 const yaml = `---
-title: "Sistema de Gestión y Optimización de Procesos de Mantenimiento para WEC WCF"
+title: "Simulador de Gestión de Mantenimiento para Reducir el Consumo Energético en WEC WCF"
 subtitle: "Informe final del proyecto. Área de Mantenimiento (TLM), WEC WCF"
 author: "${datos.nombre}, matrícula ${datos.matricula}"
 date: "${lineaFecha}"
@@ -45,7 +45,7 @@ const anexo = `
 
 # Anexo A. Evidencias del sistema en funcionamiento
 
-Las siguientes capturas corresponden al sistema implementado y ejecutándose localmente. La aplicación permite registrar órdenes de mantenimiento, asignar técnicos, dar seguimiento al estado y consultar indicadores clave (MTTR, MTBF, porcentaje de mantenimiento preventivo y costos).
+Las siguientes capturas corresponden al sistema implementado y ejecutándose localmente. La aplicación permite registrar órdenes de mantenimiento, asignar técnicos, dar seguimiento al estado, consultar indicadores clave (MTTR, MTBF, porcentaje de mantenimiento preventivo y costos) y simular el efecto de un programa preventivo sobre el consumo eléctrico, las emisiones y el costo anual.
 
 ![Figura 1. Panel de control con los indicadores clave de mantenimiento y gráficas de distribución.](img/captura-dashboard.jpg){width=16cm}
 
@@ -55,9 +55,11 @@ Las siguientes capturas corresponden al sistema implementado y ejecutándose loc
 
 ![Figura 4. Técnicos de mantenimiento y su carga de trabajo.](img/captura-tecnicos.jpg){width=16cm}
 
-![Figura 5. Diagrama de Gantt del proyecto (planificación de seis fases).](img/diagrama-gantt.jpg){width=16cm}
+![Figura 5. Simulador de escenarios: comparación entre operación reactiva y programa preventivo.](img/captura-simulador.jpg){width=14cm}
 
-![Figura 6. Diagrama entidad-relación de la base de datos.](img/diagrama-er.jpg){width=16cm}
+![Figura 6. Diagrama de Gantt del proyecto (planificación de seis fases).](img/diagrama-gantt.jpg){width=16cm}
+
+![Figura 7. Diagrama entidad-relación de la base de datos.](img/diagrama-er.jpg){width=16cm}
 `;
 
 const salida = `${yaml}\n${cuerpo}\n${anexo}`;

@@ -118,6 +118,8 @@ reducido de flujos E2E críticos, para equilibrar velocidad y confianza.
 | IT-13 | Transición no permitida | 1. Intentar `CERRADA → ABIERTA` por `PATCH`. | `409` con mensaje de transición inválida. |
 | IT-14 | Cálculo de KPIs | 1. `GET /api/kpis` sobre datos semilla. 2. Comparar con cálculo manual. | Valores coinciden; las agrupaciones suman el total. |
 | IT-15 | Disponibilidad | 1. `GET /api/health`. | `200` con `status: "ok"`. |
+| IT-16 | Simulación con valores por defecto | 1. `POST /api/simulacion` sin cuerpo. | `200` con escenarios `reactiva` y `preventiva` y diferencias calculadas. |
+| IT-17 | Simulación con parámetro inválido | 1. Enviar `porcentajePreventivo = 120`. | `400` con detalle de validación. |
 
 ---
 
@@ -133,6 +135,7 @@ reducido de flujos E2E críticos, para equilibrar velocidad y confianza.
 | E2E-06 | Actualización tras mutación | 1. Crear una orden. 2. Volver al tablero sin recargar. | React Query invalida la caché y los KPIs reflejan la nueva orden. |
 | E2E-07 | Validación en formulario | 1. Enviar el formulario sin equipo ni descripción. | Se muestran mensajes de error y no se envía la petición. |
 | E2E-08 | Diseño responsive | 1. Abrir la aplicación en ancho de tableta y móvil. | Formularios y tablas utilizables, sin desbordes horizontales no intencionales. |
+| E2E-09 | Simulación de escenarios | 1. Abrir el simulador. 2. Ejecutar con valores iniciales. 3. Cambiar la meta preventiva. | Se muestran tarjetas, gráfica y tabla; al cambiar un parámetro los resultados se recalculan. |
 
 ---
 

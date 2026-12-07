@@ -1,8 +1,8 @@
-# Sistema de Gestión y Optimización de Procesos de Mantenimiento - WEC WCF
+# Simulador de Gestión de Mantenimiento - WEC WCF
 
-Aplicación web para la gestión de órdenes de mantenimiento del área TLM de WEC WCF. Permite registrar órdenes de trabajo, asignar técnicos, dar seguimiento al estado, administrar equipos y consultar indicadores como MTTR, MTBF, porcentaje de mantenimiento preventivo y costo acumulado.
+Aplicación web para la gestión de órdenes de mantenimiento del área TLM de WEC WCF. Permite registrar órdenes de trabajo, asignar técnicos, dar seguimiento al estado, administrar equipos y consultar indicadores como MTTR, MTBF, porcentaje de mantenimiento preventivo y costo acumulado. Incluye un simulador que compara la operación reactiva contra un programa preventivo y estima el ahorro de energía, las emisiones de CO₂ y el costo anual de cada escenario.
 
-El proyecto forma parte del trabajo académico de Ingeniería en Sistemas Computacionales y Diseño de Software. El documento con los capítulos 1 a 4 está en `PROYECTO_COMPLETO_ESTRUCTURADO.md`, y la versión para entregar se encuentra en `docs/informe-final.pdf`.
+El proyecto se vincula con el problema de atención nacional de cambio climático y contaminación: el simulador cuantifica la energía que se pierde cuando los equipos no reciben mantenimiento oportuno. La documentación académica (capítulos 1 a 4) está en `PROYECTO_COMPLETO_ESTRUCTURADO.md` y la versión para entregar en `docs/informe-final.pdf`.
 
 ## Tecnologías
 
@@ -79,7 +79,7 @@ Para compilar la versión de producción de la interfaz: `npm run build` (genera
 ├── client/
 │   ├── src/
 │   │   ├── components/                 # Layout, Badge, StatCard, Feedback
-│   │   ├── pages/                      # Dashboard, Ordenes, Equipos, Tecnicos
+│   │   ├── pages/                      # Dashboard, Ordenes, Equipos, Tecnicos, Simulacion
 │   │   ├── lib/format.js
 │   │   ├── api.js
 │   │   └── App.jsx / main.jsx
@@ -111,6 +111,7 @@ Para compilar la versión de producción de la interfaz: `npm run build` (genera
 | PUT | `/api/ordenes/:id` | Actualiza una orden |
 | PATCH | `/api/ordenes/:id/estado` | Cambia el estado de una orden |
 | DELETE | `/api/ordenes/:id` | Elimina una orden |
+| POST | `/api/simulacion` | Compara los escenarios reactivo y preventivo |
 
 ## Indicadores calculados
 

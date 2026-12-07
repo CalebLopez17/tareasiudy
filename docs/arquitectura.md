@@ -9,9 +9,10 @@
 ## 1. Visión general
 
 El sistema es una aplicación web full-stack orientada a centralizar la gestión del mantenimiento industrial
-de WEC WCF. Permite registrar equipos, técnicos, piezas y órdenes de mantenimiento (preventivas, correctivas
-y predictivas), hacer seguimiento de su ciclo de vida y calcular indicadores de desempeño (KPIs) que apoyan
-la toma de decisiones del área de Mantenimiento (TLM).
+de WEC WCF y a estimar el efecto de distintas estrategias de mantenimiento. Permite registrar equipos, técnicos,
+piezas y órdenes de mantenimiento (preventivas, correctivas y predictivas), hacer seguimiento de su ciclo de vida,
+calcular indicadores de desempeño (KPIs) y comparar escenarios de operación reactiva y preventiva con un
+simulador de consumo energético, emisiones y costos.
 
 La solución se organiza en dos aplicaciones independientes que se comunican mediante una API REST:
 
@@ -237,6 +238,25 @@ El endpoint `GET /api/kpis` consolida la información en una sola respuesta para
 | `ordenesPorMes` | Agrupación por mes de `fechaSolicitud` | Tendencia temporal |
 | `ordenesPorEstado` | Agrupación por `estado` | Distribución para gráficos |
 | `ordenesPorTipo` | Agrupación por `tipo` | Distribución para gráficos |
+
+### 6.3 Simulación de escenarios
+
+El endpoint `POST /api/simulacion` no consulta la base de datos: recibe los parámetros del escenario y
+devuelve dos objetos, uno para la operación reactiva y otro para el programa preventivo. El cálculo se
+ejecuta en la capa de dominio con las siguientes relaciones:
+
+```text
+consumo = equipos × horasOperacion × potenciaPromedio
+emisiones = consumo × factorCo2 / 1000
+fallasPreventivas = fallasBase × (1 - reduccionFallas)
+costoTotal = costoEnergia + costoFallas + costoPreventivo
+ahorro = costoReactivo - costoPreventivo
+roi = ahorro / costoProgramaPreventivo × 100
+```
+
+Los parámetros se validan con Zod y tienen valores por defecto, de modo que el endpoint puede probarse sin
+enviar cuerpo. El módulo se utiliza desde la pantalla `client/src/pages/Simulacion.jsx`. El modelo es
+determinista y sus resultados son estimaciones para comparar alternativas.
 
 ---
 
